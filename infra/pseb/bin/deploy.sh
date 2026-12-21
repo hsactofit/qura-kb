@@ -31,7 +31,7 @@ set_tag() {
 PREV="$(sed -n "s/^$VAR=//p" .env)"
 log "start tag=$TAG prev=${PREV:-none}"
 
-dc pull -q "$SVC"
+env "$VAR=$TAG" docker compose --project-directory "$DIR" -f "$DIR/docker-compose.yml" pull -q "$SVC"
 dc up -d postgres
 for i in $(seq 1 30); do
   [ "$(docker inspect -f '{{.State.Health.Status}}' "$(dc ps -q postgres)")" = healthy ] && break; sleep 2
