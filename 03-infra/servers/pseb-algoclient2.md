@@ -53,7 +53,7 @@ copy to `/tmp/qura-pseb.tgz`, extract to `/tmp/qura-pseb`, `SRC=/tmp/qura-pseb b
 - [ ] PSEB IT: public IP with 80/443 forwarded to 172.16.1.19, then DNS for the 4 hostnames, then `certbot --nginx -d …`
 - [ ] Real keys in `env/*.env` (OpenAI, R2, Smartflo, website lead key, CORS origins) for both envs
 - [x] UAT live 2026-12-21: client-server `54f2fc3`, crm-server `6f52ceb`, both healthy via nginx (Host header); `qura_main` client 20 / crm 18 tables
-- [ ] Prod: create `prod-live` in both repos when UAT is accepted
+- [x] Prod live 2026-12-21: `prod-live` created in both repos (at `54f2fc3` / `6f52ceb`); both healthy, prod DB empty (client 20 / crm 18 tables)
 - [ ] Check GHCR packages `qura-client-server` / `qura-crm-server` are **private** (github.com/hsactofit?tab=packages; local token lacks read:packages)
 - [ ] Monitoring (Grafana / Prometheus / Loki as on Arham)
 - [ ] Move prod data from `hs-minim1`, then point panels and the website at the new hosts
