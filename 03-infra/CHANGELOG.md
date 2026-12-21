@@ -2,6 +2,13 @@
 
 Newest first. One line per change: date — server/scope — what — who.
 
+## 2026-12-21
+
+- pseb `algoclient2` (172.16.1.19) — New Qura UAT + prod host, images only (no source on the server). Docker 28.1.1,
+  nginx (4 vhosts, HTTP until IT opens 80/443), `/opt/qura/{uat,prod}` compose projects, Postgres 16 per env with
+  `qura_main` (client/crm schemas), `deploybot` user, 2 GitHub runners (`qura-pseb`), `deploy.sh` with pre-deploy
+  dump + rollback, daily backup cron. Files: `infra/pseb/`. See `servers/pseb-algoclient2.md`. — Claude Code for Himanshu
+
 ## 2026-10-23
 
 - hs-minim1 — Fresh macOS host turned into the backend server: Homebrew, Colima (4 CPU / 3 GB / 60 GB),
