@@ -30,5 +30,11 @@ No CORS is needed because the browser only talks to the panel's own origin.
 - `npm run db:seed` **resets the password of the seeded users to `password123`** on every run.
   Never run it against production data. Create real users through the admin UI or SQL instead.
 - `db push` keeps no migration history. Moving to `prisma migrate` is tracked as an infra gap.
-- Smartflo click-to-call is inactive until `SMARTFLO_*` is set. Webhook URL:
-  `https://quracrmapi.leadrizz.com/api/v1/integrations/smartflo/webhooks`.
+- Smartflo click-to-call is live once `SMARTFLO_API_BASE_URL` + `SMARTFLO_API_TOKEN` are set
+  (`POST /v1/click_to_call`, agent leg first). Each calling user needs their Smartflo agent ID
+  (`050814691000x`, from `GET /v1/users`) in Admin → Users. API token expires ~21-Mar-2027.
+- Webhooks: one per trigger in Smartflo (API Connect → Webhook), all to
+  `https://quracrmapi.leadrizz.com/api/v1/integrations/smartflo/webhooks?secret=<SMARTFLO_WEBHOOK_SECRET>`.
+  Matched on `$ref_id`. Hangup triggers send `$call_status`; for "Call answered by Customer
+  (Click to call)" add `&event=CONNECTED`. Send `ref_id`, `call_id`, `call_status`,
+  `answered_agent_number`, `billsec`, `recording_url`.
