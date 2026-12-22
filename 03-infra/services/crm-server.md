@@ -40,20 +40,23 @@ No CORS is needed because the browser only talks to the panel's own origin.
    saves them in `~/qura-server/env/crm-server.env` over SSH and restarts the CRM. `--status` shows which keys are set.
    It does not deploy new code.
 2. In the CRM, **Calls → Setup** (admins): check the four keys, read agents from Smartflo, link each employee.
-3. In the Smartflo portal, API Connect → Webhook, add one webhook per trigger. POST, JSON, header
-   `X-Smartflo-Secret` = the webhook secret. Base:
+3. In the Smartflo portal, open Webhook → Add Webhook. A webhook covers one direction and one trigger, so there are eight.
+   For each: method POST, content type JSON, My Numbers → Select all, and under Headers the key `X-Smartflo-Secret` with
+   the webhook secret as its value. For outbound, tick Click to call. Keep the body Smartflo fills in. Base:
    `https://quracrmapi.leadrizz.com/api/v1/integrations/smartflo/webhooks`
 
-   | Trigger | Add to the URL |
-   |---|---|
-   | Call received on Server | `?event=RECEIVED` |
-   | Call dialed on Agent | `?event=AGENT_RINGING` |
-   | Call answered by Agent | `?event=AGENT_ANSWERED` |
-   | Call answered by Customer (Click to call) | `?event=CONNECTED` |
-   | Call missed by Customer (Click to call) | `?event=MISSED_CUSTOMER` |
-   | Call hangup (Missed or Answered) | `?event=ENDED` |
+   | Name | Direction | Trigger | Add to the URL | Saved (2026-12-23) |
+   |---|---|---|---|---|
+   | CRM out call ended | Outbound | Call hangup (Missed or Answered) | `?event=ENDED` | Yes |
+   | CRM out customer answered | Outbound | Call answered by Customer (Click to Call) | `?event=CONNECTED` | Yes |
+   | CRM out agent answered | Outbound | Call answered by Agent | `?event=AGENT_ANSWERED` | No |
+   | CRM out customer missed | Outbound | Call missed by Customer (Click to Call) | `?event=MISSED_CUSTOMER` | No |
+   | CRM in call received | Inbound | Call received on Server | `?event=RECEIVED` | No |
+   | CRM in agent ringing | Inbound | Dialed on Agent | `?event=AGENT_RINGING` | No |
+   | CRM in agent answered | Inbound | Call answered by Agent | `?event=CONNECTED` | No |
+   | CRM in call ended | Inbound | Call hangup (Missed or Answered) | `?event=ENDED` | No |
 
-   Send at least `ref_id`, `call_id`, `call_status`, `answered_agent_number`, `billsec`, `recording_url`.
+   The two "call ended" webhooks matter most: they carry the result and the recording link.
 
 4. Place a test call. The setup page shows the last webhook received and any that could not be read.
 

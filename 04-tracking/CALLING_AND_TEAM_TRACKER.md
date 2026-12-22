@@ -5,12 +5,13 @@ Every feature of the calling suite and of the team, access, tasks and schedule w
 Last verified: 2026-12-23, from the code, a run of all three server test scripts, and a click-through of the screens. Status words and levels (L0 to L3) are in
 [STATUS_RULES](../00-overview/STATUS_RULES.md).
 
-**Nothing here is live.** The branches are local. They are not pushed, merged or deployed.
+**Live since 2026-12-23**: server `dbe4274` on hs-minim1, panel `a2113a4` on Vercel. No real call has been made yet: no
+employee is linked to a Smartflo agent, and only two of the eight webhooks are saved.
 
 | Part | Server | Panel | Docs |
 |---|---|---|---|
 | Calling suite (`feat/smartflo-calling-suite`) | `def2f46` | `7ce1660` | `d0199d5` |
-| Team, access, tasks, schedule (`feat/team-access-schedule`, built on the calling suite) | `41288c0`, `dbe4274` | `9648ce1`, `f826b57` | this branch |
+| Team, access, tasks, schedule (`feat/team-access-schedule`, built on the calling suite) | `41288c0`, `dbe4274` | `9648ce1`, `f826b57`, `a2113a4` | this branch |
 
 ## Features
 
@@ -88,19 +89,19 @@ The **back office** role is not a feature of this branch. It comes with the quot
 | Claude | Any review of a real call, quality of scores and flags, do-not-call detection, cost |
 
 The code follows each service's documentation. The test script uses stand-ins that we wrote, so it cannot prove that the
-real services behave the same. The database changes have not been tried on a copy of live data either.
+real services behave the same. The schema change applied cleanly to the live database on 2026-12-23.
 
-## Before going live
+## Going live
 
 1. Done: screens, CRM-47, tests for access rules (CRM-48).
 2. Done: all three test scripts, results above. Run them again if anything changes.
-3. Start the new version on a copy of the live database and check that the schema change applies.
-4. Get approval to push and merge. The calling suite goes first, because the team work is built on it. A push to `main`
-   deploys the server by itself.
-5. Back up the database just before the deploy.
-6. Set the keys on the server (INFRA-18): `SMARTFLO_API_TOKEN`, `SMARTFLO_WEBHOOK_SECRET`, `ELEVENLABS_API_KEY`,
-   `ANTHROPIC_API_KEY`. Without them the team features still work, and calls are dialled by hand.
-7. Add the webhooks in Smartflo and link each employee: [Turning on calling](../03-infra/services/crm-server.md#turning-on-calling).
+3. Done differently: the live schema was compared with the new one (additions only), then applied at deploy. It was not
+   rehearsed on a copy of live data.
+4. Done 2026-12-23: approved by Himanshu, pushed to `main` and live.
+5. Done: backups taken by hand and by the deploy script just before the change.
+6. Partly done (INFRA-18): `SMARTFLO_API_TOKEN`, `SMARTFLO_WEBHOOK_SECRET` and `ANTHROPIC_API_KEY` are set.
+   `ELEVENLABS_API_KEY` is not, so transcripts use OpenAI and do not separate the speakers.
+7. Started: two of eight webhooks saved in Smartflo. Add the rest and link each employee: [Turning on calling](../03-infra/services/crm-server.md#turning-on-calling).
 8. Decide how customers are told that calls are recorded, and how long recordings are kept (risk R-9).
 9. Set the calling hours. The limit is off by default.
 10. Set up the team before agents sign in: [Team setup](../08-runbooks/TEAM_SETUP.md). Tell employees what changes.
