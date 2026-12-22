@@ -11,9 +11,10 @@ QURA_COMPOSE_ENV="$QURA_ROOT/compose.env"
 QURA_LOG_DIR="$QURA_ROOT/logs"
 QURA_STATE_DIR="$QURA_ROOT/state"
 
-# Colima VM size (macOS only). 3 GB keeps ~5 GB for macOS on an 8 GB machine.
+# Colima VM size (macOS only). 5 GB is a cap shared with the other
+# compose project on this machine; it leaves 3 GB for macOS on an 8 GB machine.
 COLIMA_CPUS="${COLIMA_CPUS:-4}"
-COLIMA_MEMORY_GB="${COLIMA_MEMORY_GB:-3}"
+COLIMA_MEMORY_GB="${COLIMA_MEMORY_GB:-5}"
 COLIMA_DISK_GB="${COLIMA_DISK_GB:-60}"
 
 log() {

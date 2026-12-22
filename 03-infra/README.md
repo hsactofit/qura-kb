@@ -13,7 +13,7 @@ docs is in [`../infra/`](../infra/).
                                                       Cloudflare edge (DNS, TLS, WAF)
                                                                         │ outbound-only tunnel
  ┌────────────── hs-minim1 (Mac mini M1, 8 GB) ─────────────────────────┼───────────┐
- │ Colima VM (4 CPU / 3 GB)                                             ▼           │
+ │ Colima VM (4 CPU / 5 GB)                                             ▼           │
  │   cloudflared ──► client-server :8787 (FastAPI) ──┐                              │
  │               └─► crm-server    :4000 (Express) ──┼──► postgres:16 (volume)      │
  │                                                   │     ├ qura_client            │

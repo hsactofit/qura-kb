@@ -4,6 +4,8 @@ Newest first. One line per change: date — server/scope — what — who.
 
 ## 2026-12-23
 
+- hs-minim1 — Colima VM memory raised from 3 GB to 5 GB (live since today; now also the default after a reboot),
+  because a second, separate compose project runs on this machine. — Claude Code for Himanshu
 - hs-minim1 crm-server — `dbe4274` (calling suite, team, access, tasks, schedule) live and healthy. Database backed up first. — Claude Code for Himanshu
 - CRM panel (Vercel) — `a2113a4` live. The first build, `f826b57`, failed after 15 seconds; its log was not read. The likely
   cause is the build's Google Fonts download, which also failed in one of six local builds. The brand fonts are now in the
