@@ -89,6 +89,11 @@ live PostgreSQL.
    for DBs stamped at 0001 before the column existed; downgrade is a no-op.
 3. `20261020_0003_0003_kyc_documents` — creates `kyc_documents`
    (unique per user+doc_type, status default `pending`).
+4. `20261023_0004_0004_crm_sync`, 5. `20261030_0005_0005_callback_requests`, 6. `20261030_0006_0006_policy_number_per_user`
+   (files in `alembic/versions/`; not described here).
+7. `20261125_0007_0007_phone_verified_at` (phone sign-in; on `main`; not described here).
+8. `20261223_0008_0008_quote_choices` — creates `quote_choices` (2026-12-23, branch `feat/quotation-desk`, commit
+   `62bf037`, not merged; see [Quotes module](#quotes-module-2026-12-23-branch-featquotation-desk)).
 
 ## Known limitations / deferred (from README + code)
 
@@ -128,3 +133,39 @@ live PostgreSQL.
 `QURA_OPENAI_TIMEOUT_SECONDS`.
 (`QURA_DATABASE_URL` is documented in the README; the DSN itself is a secret and
 is not reproduced here.)
+
+## Quotes module (2026-12-23, branch `feat/quotation-desk`)
+
+Committed and pushed on branch `feat/quotation-desk` (commit `62bf037`, branched from the latest `main`, which
+includes phone/social sign-in and delete-account). **Not merged into `main` and not deployed.**
+
+Lets the client see the insurer quotes their advisor shared from the CRM quotation desk and pick one.
+Flow and sync details: [PORTAL_CRM_SYNC → Quotes shared with the client](../02-architecture/PORTAL_CRM_SYNC.md#quotes-shared-with-the-client-2026-12-23).
+
+| Endpoint | Auth | Request | Response `data` |
+|---|---|---|---|
+| `GET /api/client/quotes` | signed-in client | — | List of shared quotations: `id`, `ref` (`QR-0001`), `status`, `open` (still `READY`/`SHARED`), `insurance`, `policy_type`, `vehicle`, `registration_number`, `expiry_date`, `wanted_add_ons`, `shared_at`, `final_insurer`, `quotes[]` (`id`, `insurer`, `premium`, `idv`, `ncb`, `add_ons[{name, premium, wanted}]`, `missing[]`, `valid_until`, `recommended`), `chosen` (`offer_id`, `note`, `at`) or null |
+| `POST /api/client/quotes/{request_id}/choose` | signed-in client + CSRF header | `{ "offer_id": "...", "note": "optional, max 500" }` | The refreshed list; message "Your advisor has been told". `404` if the request/offer is not the client's, not shared, declined or has no premium; `409` if the quotation is already closed |
+
+- Code: `app/modules/quotes/router.py`, `app/modules/quotes/service.py`; router registered in `app/main.py`.
+- Reads `crm.quote_requests`, `crm.quote_offers` and `crm.accounts` read-only (raw SQL, per ADR-002); returns an empty list if
+  those tables do not exist yet. Only requests with `shared_at` set on the client's linked account are shown.
+- Writes only `client.quote_choices` (model `app/db/models/quotes.py`, `QuoteChoice`): `id`, `user_id` (FK `users.id`,
+  ON DELETE CASCADE), `quote_request_id`, `offer_id` (no FK, they point into `crm`), `note` (text, null), `created_at`.
+  Indexes on `user_id` and `quote_request_id`. Every pick is kept; the newest is the client's current choice.
+- Migration **`20261223_0008_0008_quote_choices`** (revision `0008_quote_choices`, down-revision `0007_phone_verified_at`):
+  one new table, non-destructive. Deploy with `alembic upgrade head`.
+- Tests: `tests/test_migration.py` (migration 0008 added to the table-migration list),
+  `tests/test_models_metadata.py` (`quote_choices` expected), `tests/test_env_alembic.py` (table count), and a new
+  `tests/test_quotes_api.py` (9 tests) for the quotes endpoints. The endpoints were also exercised in the portal→CRM
+  end-to-end run (18/18, re-run 2026-12-23 on the committed code).
+- Checks run 2026-12-23: `ruff` clean; `pytest` 253 passed on the merged code before the new tests were added, plus the
+  9 new tests in `tests/test_quotes_api.py` passed (L1, in-memory fake DB; the quotes SQL against real Postgres is covered
+  only by the end-to-end run).
+
+### No verification step for uploads (2026-12-23)
+
+The CRM no longer creates a "verify policy" task for portal uploads; the policy is on file at once. This repo was not changed
+for it: `app/modules/crm_sync/service.py` still sets `verification_status = advisor_verified` when the CRM policy has
+`verified_at`. In the CRM `verified_at` is now set at once for policies staff add or upload (`documents.ts`, `policies.ts`) and for the new policy filed when a quotation is converted (`quotations.ts`), and when staff save corrections; policies imported from portal uploads (`clientSync.ts` `importPolicy`) do not get it. So CRM-added policies show as advisor-verified on the portal, and the client's own uploads stay `self_reported` ("Saved") until staff save corrections. The client panel shows "Saved" for an uploaded document instead of
+"Under review" (see [CLIENT_PANEL](CLIENT_PANEL.md)).

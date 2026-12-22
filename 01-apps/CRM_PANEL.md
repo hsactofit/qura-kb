@@ -63,3 +63,43 @@ lead-linked policy PDF upload, lead details.
 - On phones and small tablets the menu starts as icons.
 - Status per screen: [tracker](../04-tracking/CALLING_AND_TEAM_TRACKER.md).
 - Rules behind the screens: [Team, access, tasks and schedule](../02-architecture/crm/TEAM_ACCESS_AND_SCHEDULE.md).
+
+## Insurance Quotation Desk (2026-12-23, branch `feat/quotation-desk`, not merged)
+
+See also: [QUOTATION_DESK](../02-architecture/crm/QUOTATION_DESK.md) (full design), [QUOTATION_DESK_GUIDE](../08-runbooks/QUOTATION_DESK_GUIDE.md) (how to use it), [ADR-003](../06-decisions/ADR-003-quotation-desk.md) (why).
+
+Status: built and checked locally (`next build` OK; browser checks of the form, detail page and comparison
+sheet by a Claude Code session). Committed and pushed on branch `feat/quotation-desk` (commit `9c41efb`);
+**not merged into `main` and not deployed.** The request-detail Cancel button shows only to the raiser and to
+SUPER_ADMIN, ADMIN and MANAGER, matching the server. No automated tests in this repo. Tracking:
+[CRM_TASK_TRACKER](../04-tracking/CRM_TASK_TRACKER.md) CRM-100 to CRM-119.
+
+**New screens** (`src/app/dashboard/quotations/`)
+- `page.tsx`: master tracker (all requests, turnaround columns, filters, CSV export).
+- `new/page.tsx`: requisition form. Step 2 can "Use this policy" (a policy already on file) instead of an
+  upload. Motor add-on table: "Had last year" vs "Wants this year", with a one-line explanation of each
+  add-on. Warns about a duplicate open request and allows "raise anyway". Opens prefilled from
+  `?policyId=&accountId=`.
+- `[id]/page.tsx`: request detail: conversation thread, copy for WhatsApp / open WhatsApp, insurers asked,
+  quote uploads with add-on match ("All N wanted add-ons" / "Missing N: X, Y", "Lowest", "Best with all
+  add-ons"), customer response with one-tap remark templates, convert or lost.
+- `[id]/comparison/page.tsx`: Qura-branded comparison sheet, prints to PDF ("You asked for this",
+  "NOT GIVEN", add-on prices).
+- `insights/page.tsx`: workload, desk vs insurer time, insurer scorecard, by employee and branch, delay
+  reasons, customer response, requests per day, business won and commission, why customers did not buy.
+
+**New and changed shared code**: `src/lib/quotations.ts` (labels, add-on matching, WhatsApp requisition
+text, CSV); `src/components/Sidebar.tsx` ("Quotations" entry with badge); `src/components/TaskQueue.tsx`
+("Request quotation" on renewal tasks, link to the request on quotation tasks);
+`src/app/dashboard/renewals/page.tsx` ("Get quotes"); `src/app/dashboard/admin/page.tsx` (`BACK_OFFICE` role,
+user branch, Quotation desk settings tab with office hours and commission rates); `src/lib/api.ts` (an expired
+login logs out and opens `/login`).
+
+**No verify step**: `/dashboard/verify` now redirects to `/dashboard/documents/upload`. Other edited pages:
+accounts, documents/upload, leads/[id], policies, portal, `PolicyDetailModal.tsx`, `src/lib/insurers.ts`,
+`src/lib/tones.ts`.
+
+**Env vars**: none new (`API_URL` as before).
+
+**Known**: pre-existing lint errors (`react-hooks/set-state-in-effect`), see CRM-123 in
+[ISSUE_REGISTER](../04-tracking/ISSUE_REGISTER.md).

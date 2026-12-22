@@ -67,3 +67,46 @@ recorded as a reported `L2` for the policy upload/download flow, but it is **not
 independently verifiable from the repository** and no environment/run log was
 found. Confirm scope (which repo/build, demo vs live backend, live DB or fake)
 before treating it as accepted.
+
+## 2026-12-23 — Insurance Quotation Desk (built, checked, committed on a branch; NOT merged or deployed)
+
+This entry records work that was **built and checked, but is not complete** under STATUS_RULES: it is committed
+and pushed on branch `feat/quotation-desk` in all four repos (`Qura-crm-server` `77a5749`, `Qura-crrm-panel`
+`9c41efb`, `qura-client-server` `62bf037`, `Qura-client-panel` `7c7086f`), but not reviewed, merged or deployed yet. The items are tracked as `In Progress` in
+[CRM_TASK_TRACKER](CRM_TASK_TRACKER.md) (CRM-100 to CRM-119, X-4). Move them to the completed table above
+only after merge and deploy.
+
+**What was built**
+- **CRM quotation desk** (`Qura-crm-server` + `Qura-crrm-panel`, branch `feat/quotation-desk`). An employee
+  raises a quotation request. It is auto-assigned to a back-office person (new role `BACK_OFFICE`). Back
+  office forwards it to insurer WhatsApp groups (copy text or open WhatsApp), records which insurers were
+  asked, and uploads each quote PDF (figures read automatically). Then it sends a Qura-branded comparison
+  sheet. The employee shares it with the customer and records the customer's answer, until the request is
+  converted (new policy filed, old one `superseded`, account becomes `CLIENT`) or lost.
+- A thread of events on each request, a master tracker with turnaround columns and CSV export, and an
+  Insights dashboard (workload, desk vs insurer time, insurer scorecard, by employee and branch, delay
+  reasons, customer response, business won and commission, why customers did not buy).
+- Add-on chooser with matching per insurer, duplicate-request warning (45 days), office-hours turnaround,
+  quote "valid until" reminders, remark templates, saved-policy reuse, and "Get quotes" / "Request
+  quotation" from Renewals and My Day.
+- The "verify policy" step was removed. Uploaded policies are saved at once.
+- **Client portal quote pick** (`qura-client-server` + `Qura-client-panel`, branch `feat/quotation-desk`,
+  `62bf037` / `7c7086f`): new table `client.quote_choices` (Alembic `0008_quote_choices`, after `0007_phone_verified_at`), `GET /api/client/quotes`,
+  `POST /api/client/quotes/{request_id}/choose`, a "My Quotes" page. The CRM imports each pick once.
+
+**Checks run on 2026-12-23 (by a Claude Code session; re-run after the last fixes, on the committed code)**
+
+| Check | Result | Notes |
+|---|---|---|
+| CRM API smoke test (fresh throwaway Postgres, production role layout) | 54/54 passed | One-off script, not saved in the repo |
+| Portal → CRM end-to-end (production role layout: `qura_client` / `qura_crm` read-only across schemas) | 18/18 passed | One-off script, not saved in the repo |
+| Duplicate policy on upload | Passed | A staff upload whose policy number belongs to another customer is refused (409 `DUPLICATE_POLICY`, nothing stored); a same-customer re-upload links the same policy |
+| Quote-expiry reminder | Passed | Created once per offer and date (`quoteReminders.ts` checks offer id and date) |
+| Browser checks: requisition form, request detail, comparison sheet, portal My Quotes | Passed | Done by Claude Code, not a named person, so not a human `L2` |
+| `Qura-crm-server` `tsc` | OK | No unit tests in this repo |
+| `Qura-crrm-panel` `next build` | OK | No tests in this repo |
+| `Qura-client-panel` `tsc` + `vite build`; `vitest` | OK; **31 passed** | On the committed branch. Includes `src/services/quote.service.test.ts` (3 tests) |
+| `qura-client-server` `ruff`; `pytest` | OK; **253 passed** + **9 new passed** | 253 on the merged code (with latest `main`) before the new tests; then the 9 new tests in `tests/test_quotes_api.py` passed. Fake DB layer (see STATUS_RULES); migration / metadata tests updated for `0008` |
+
+**Not verified yet**: anything on hs-minim1 or production, `npm run db:push` and `alembic upgrade head` on
+the real database, real insurer quote PDFs with and without an OpenAI key, and acceptance by the owner (`L3`).

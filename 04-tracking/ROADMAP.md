@@ -22,6 +22,7 @@ Last verified: 2026-10-20 (M10 and M11 added 2026-12-23)
 | M9 KB service definition + scaffold | qura-kb | Blocked (needs scope decision) | TBD | — | Near-empty repo |
 | M10 CRM calling suite (Smartflo, transcripts, AI review) | CRM server + panel | In Progress: tested with stand-ins; no real call yet | TBD | — | Commits `def2f46`, `7ce1660`; local, not pushed |
 | M11 CRM team, access, tasks and schedule | CRM server + panel | In Progress: written and tested locally; not checked by a person | TBD | — | Commits `dbe4274`, `f826b57`; local, not pushed |
+| M12 Insurance Quotation Desk (CRM + portal quote pick) | cross | In Progress (built, checked; committed and pushed on `feat/quotation-desk`, not merged or deployed) | TBD | — | [CRM_TASK_TRACKER](CRM_TASK_TRACKER.md) CRM-100 to CRM-119, X-4 |
 
 M11 is built on M10, so M10 merges first. Details and the go-live list: [tracker](CALLING_AND_TEAM_TRACKER.md). New ideas:
 [suggestions](SUGGESTIONS.md).
@@ -74,3 +75,24 @@ insurance knowledge features are explicitly deferred.
 Every forward-looking target date in this roadmap is **TBD** — no agreed dates
 were found in the repositories or provided by the senior. See
 `BLOCKERS_AND_RISKS.md` for the decisions needed to set them.
+
+## Insurance Quotation Desk (M12, added 2026-12-23)
+
+Built and checked locally on 2026-12-23 (see [COMPLETION_LOG](COMPLETION_LOG.md)); committed and pushed the same day on
+branch `feat/quotation-desk` in all four repos, not merged or deployed. Remaining steps, in
+order. Target dates are **TBD**.
+
+| Step | What to do | Status | Tracking |
+|---|---|---|---|
+| 1 | Commit and push the work on `feat/quotation-desk` in all four repos (`Qura-crm-server` `77a5749`, `Qura-crrm-panel` `9c41efb`, `qura-client-server` `62bf037`, `Qura-client-panel` `7c7086f`) | Done (2026-12-23) | X-6, R-11 |
+| 2 | Open pull requests, review and merge `feat/quotation-desk` in the four repos (expect conflicts with the calling-suite and record-lifecycle work; bring in the latest `main` first) | Open | X-6, R-9, R-13 |
+| 3 | Deploy the client server first and run `alembic upgrade head` (migration `0008_quote_choices` adds `client.quote_choices`) | Open | R-10 |
+| 4 | Deploy the CRM server and run `npm run db:push` (Prisma `db push`; there is no migrations folder) | Open | INFRA-9 |
+| 5 | One-off: run `scripts/close-verify-tasks.ts` in `Qura-crm-server` to close the old "Verify policy" tasks | Open | CRM-108 |
+| 6 | In the CRM, open Admin → Quotation desk and set: assignees, TAT hours, office hours and work days, default insurers, branches, commission rates. Give back-office staff the `BACK_OFFICE` role and set each user's branch | Open | CRM-107, CRM-112, CRM-115 |
+| 7 | Set the OpenAI key env var (`OPENAI_API_KEY` or `OPENAI_KEY`, optional `OPENAI_MODEL`) on the CRM server for better quote PDF reading | Open | CRM-121, INFRA-18 |
+| 8 | Try it with real insurer quote PDFs and a real back-office person, then get the owner's sign-off (`L2` → `L3`) | Open | — |
+| 9 | Send WhatsApp messages automatically through the WhatsApp Business API (today: copy text or `wa.me` links) | Declined for now by the owner (SUG-013) | CRM-120 |
+| 10 | Online payment links through a payment gateway | Blocked (needs the owner's provider account) | X-5 |
+
+Ideas and requests from users go in the suggestions backlog: [SUGGESTIONS](SUGGESTIONS.md).
