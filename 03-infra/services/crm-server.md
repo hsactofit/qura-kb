@@ -30,11 +30,34 @@ No CORS is needed because the browser only talks to the panel's own origin.
 - `npm run db:seed` **resets the password of the seeded users to `password123`** on every run.
   Never run it against production data. Create real users through the admin UI or SQL instead.
 - `db push` keeps no migration history. Moving to `prisma migrate` is tracked as an infra gap.
-- Smartflo click-to-call is live once `SMARTFLO_API_BASE_URL` + `SMARTFLO_API_TOKEN` are set
-  (`POST /v1/click_to_call`, agent leg first). Each calling user needs their Smartflo agent ID
-  (`050814691000x`, from `GET /v1/users`) in Admin → Users. API token expires ~21-Mar-2027.
-- Webhooks: one per trigger in Smartflo (API Connect → Webhook), all to
-  `https://quracrmapi.leadrizz.com/api/v1/integrations/smartflo/webhooks?secret=<SMARTFLO_WEBHOOK_SECRET>`.
-  Matched on `$ref_id`. Hangup triggers send `$call_status`; for "Call answered by Customer
-  (Click to call)" add `&event=CONNECTED`. Send `ref_id`, `call_id`, `call_status`,
-  `answered_agent_number`, `billsec`, `recording_url`.
+- Smartflo calling is inactive until `SMARTFLO_API_TOKEN` is set. See "Turning on calling" below.
+  The API token expires around 21 March 2027. Webhooks may send the secret as `?secret=…` or as the header.
+
+## Turning on calling
+
+1. Fill `SMARTFLO_API_TOKEN`, `SMARTFLO_WEBHOOK_SECRET`, `ANTHROPIC_API_KEY` and `ELEVENLABS_API_KEY` in
+   `~/qura-server/env/crm-server.env`, then `scripts/deploy.sh crm-server --force`.
+2. In the CRM, **Calls → Setup** (admins): check the four keys, read agents from Smartflo, link each employee.
+3. In the Smartflo portal, API Connect → Webhook, add one webhook per trigger. POST, JSON, header
+   `X-Smartflo-Secret` = the webhook secret. Base:
+   `https://quracrmapi.leadrizz.com/api/v1/integrations/smartflo/webhooks`
+
+   | Trigger | Add to the URL |
+   |---|---|
+   | Call received on Server | `?event=RECEIVED` |
+   | Call dialed on Agent | `?event=AGENT_RINGING` |
+   | Call answered by Agent | `?event=AGENT_ANSWERED` |
+   | Call answered by Customer (Click to call) | `?event=CONNECTED` |
+   | Call missed by Customer (Click to call) | `?event=MISSED_CUSTOMER` |
+   | Call hangup (Missed or Answered) | `?event=ENDED` |
+
+   Send at least `ref_id`, `call_id`, `call_status`, `answered_agent_number`, `billsec`, `recording_url`.
+
+4. Place a test call. The setup page shows the last webhook received and any that could not be read.
+
+Recordings are copied from Smartflo into document storage (R2, or the `crm_storage` volume), so they use disk.
+If Smartflo serves recordings from a host outside its own domains, the call shows "not allowed"; add that host
+to `SMARTFLO_RECORDING_HOSTS`.
+
+Test on hs-minim1 (`quracrmapi.leadrizz.com`) first. The PSEB server has a self-signed certificate and no DNS records
+yet, so Smartflo cannot be expected to deliver webhooks there. When production moves, change the webhook base URL too.

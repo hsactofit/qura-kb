@@ -76,8 +76,15 @@ All backend endpoints are scoped under `/api/v1/` and return consistent JSON str
 
 ### 📞 Telephony & Smartflo Integration APIs
 - `POST /api/v1/telephony/click-to-call`: Initiate outbound click-to-call.
-- `POST /api/v1/integrations/smartflo/webhooks`: Smartflo asynchronous webhook receiver (handles `AGENT_RINGING`, `CONNECTED`, `ENDED`, `DISPOSITION_PENDING`).
-- `POST /api/v1/calls/:id/disposition`: Save business disposition after call completion (creates next task or updates opportunity stage).
+- `POST /api/v1/integrations/smartflo/webhooks?event=…`: Smartflo webhook receiver (`RECEIVED`, `AGENT_RINGING`, `AGENT_ANSWERED`, `CONNECTED`, `MISSED_CUSTOMER`, `ENDED`). Secret in `X-Smartflo-Secret`.
+- `GET /api/v1/telephony/calls`, `/calls/:id`, `/calls/export`: call log, full call, CSV (managers).
+- `GET|POST /api/v1/telephony/calls/:id/recording`: play (supports ranges) or upload a recording.
+- `POST /api/v1/telephony/calls/:id/analyse`, `PUT …/review`, `POST …/review/acknowledge`: AI review, manager review, employee confirmation.
+- `POST /api/v1/telephony/calls/:id/hangup`, `…/transfer`, `…/link`: end, transfer, attach to a lead.
+- `GET /api/v1/telephony/live`, `POST …/live/join` (`LISTEN`, `WHISPER`, `BARGE`): live board (managers).
+- `GET /api/v1/telephony/analytics`, `/incoming`, `/customer/:contactId`, `/colleagues`.
+- `GET /api/v1/telephony/setup`, `/setup/agents`, `PUT /setup/users/:id`, `POST /setup/sync`, `/setup/retry-failed` (admins).
+- `POST /api/v1/telephony/calls/:id/disposition`: Save business disposition after call completion (creates next task or updates opportunity stage).
 
 ---
 

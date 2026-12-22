@@ -2,6 +2,11 @@
 
 Newest first. One line per change: date — server/scope — what — who.
 
+## 2026-12-23
+
+- crm-server env — `SMARTFLO_CALLER_ID`, `SMARTFLO_SYNC_INTERVAL_MINUTES`, `ELEVENLABS_API_KEY`, `ANTHROPIC_API_KEY` added to the
+  template for the calling suite. Not on the server yet. — Claude Code for Himanshu
+
 ## 2026-12-22
 
 - pseb `algoclient2` — nginx now serves 443 with a temporary self-signed cert; PSEB IT forwards

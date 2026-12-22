@@ -39,3 +39,14 @@ lead-linked policy PDF upload, lead details.
 - Accounts: portal badge + live portal identity (email, joined, policies, open requests).
 - My Day: portal tasks link to the inbox; completing one sends the note to the client.
 - Portal sign-ups arrive as leads auto-assigned to the least-loaded agent with a welcome-call task; renewal requests open RENEWAL opportunities; portal claims arrive with documents and an urgent task.
+
+## Calling (branch `feat/smartflo-calling-suite`)
+
+- **Calls** (`/dashboard/calls`): every call with filters, search inside transcripts, export (managers).
+- **Call page** (`/dashboard/calls/[id]`): recording, transcript, AI summary, insurance details, compliance flags,
+  quality score, manager review and coaching, suggested outcome, save an unknown caller as a lead.
+- **Live now** (managers): listen, whisper or join. **Performance**: team and employee numbers.
+- **Setup** (admins): keys, employee ↔ Smartflo agent links, webhook addresses, call-record import, quality rules,
+  calling hours.
+- Incoming-call pop-up for linked employees; the dialer shows customer history, a checklist, hang up and transfer.
+- Agents see their own calls; managers and compliance see all.
