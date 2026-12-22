@@ -43,9 +43,14 @@ All backend endpoints are scoped under `/api/v1/` and return consistent JSON str
 
 ## 🛣 Core REST Endpoint Groups
 
+> **Who can call what** (branch `feat/team-access-schedule`, not live yet): lists return only records the user may see, and
+> some actions need a permission. Rules and the endpoints for team, schedule, leave, notifications, task editing,
+> do-not-call requests, the renewal call list and user handover are in [Team, access, tasks and schedule](TEAM_ACCESS_AND_SCHEDULE.md).
+
 ### 🔑 Auth & Session APIs
 - `POST /api/v1/auth/login`: Authenticate internal user (Email + Password) -> Sets HTTP-only JWT cookie & returns user object.
-- `GET /api/v1/auth/me`: Get currently logged-in user profile & role permissions.
+- `GET /api/v1/auth/me`: Get currently logged-in user profile, data scope & permissions.
+- `POST /api/v1/auth/change-password`: Choose a new password; signs out every other device.
 - `POST /api/v1/auth/logout`: Clear session cookies.
 
 ### 🏢 Account & Customer 360 APIs
@@ -72,16 +77,17 @@ All backend endpoints are scoped under `/api/v1/` and return consistent JSON str
 
 ### ⚡ Tasks & My Day Queue APIs
 - `GET /api/v1/tasks/my-day`: Get prioritized task list for logged-in agent (overdue callbacks, urgent renewals, new leads first-contact SLA).
-- `PATCH /api/v1/tasks/:id/complete`: Complete task with mandatory completion reason / activity link.
+- `PATCH /api/v1/tasks/:id/complete`: Complete task with mandatory completion reason / activity link. A repeating task creates the next one.
+- List, edit, bulk move, cancel, comments: [endpoints](TEAM_ACCESS_AND_SCHEDULE.md#endpoints-all-under-apiv1).
 
 ### 📞 Telephony & Smartflo Integration APIs
 - `POST /api/v1/telephony/click-to-call`: Initiate outbound click-to-call.
 - `POST /api/v1/integrations/smartflo/webhooks?event=…`: Smartflo webhook receiver (`RECEIVED`, `AGENT_RINGING`, `AGENT_ANSWERED`, `CONNECTED`, `MISSED_CUSTOMER`, `ENDED`). Secret in `X-Smartflo-Secret`.
-- `GET /api/v1/telephony/calls`, `/calls/:id`, `/calls/export`: call log, full call, CSV (managers).
+- `GET /api/v1/telephony/calls`, `/calls/:id`, `/calls/export`: call log, full call, CSV (`calls.export`).
 - `GET|POST /api/v1/telephony/calls/:id/recording`: play (supports ranges) or upload a recording.
 - `POST /api/v1/telephony/calls/:id/analyse`, `PUT …/review`, `POST …/review/acknowledge`: AI review, manager review, employee confirmation.
 - `POST /api/v1/telephony/calls/:id/hangup`, `…/transfer`, `…/link`: end, transfer, attach to a lead.
-- `GET /api/v1/telephony/live`, `POST …/live/join` (`LISTEN`, `WHISPER`, `BARGE`): live board (managers).
+- `GET /api/v1/telephony/live`, `POST …/live/join` (`LISTEN`, `WHISPER`, `BARGE`): live board (`calls.live`).
 - `GET /api/v1/telephony/analytics`, `/incoming`, `/customer/:contactId`, `/colleagues`.
 - `GET /api/v1/telephony/setup`, `/setup/agents`, `PUT /setup/users/:id`, `POST /setup/sync`, `/setup/retry-failed` (admins).
 - `POST /api/v1/telephony/calls/:id/disposition`: Save business disposition after call completion (creates next task or updates opportunity stage).

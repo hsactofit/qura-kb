@@ -10,8 +10,7 @@ The system consists of 20+ core tables using UUID/ULID primary keys:
 
 | Table Name | Primary Purpose | Key Foreign Keys & Indexing |
 | :--- | :--- | :--- |
-| `users` | Internal CRM users, agents, managers | `email` (Unique), `role` |
-| `teams` | Team hierarchy for assignment rules | `manager_user_id` |
+| `users` | Internal CRM users, agents, managers | `email` (Unique), `role`, `manager_id` (who they report to) |
 | `accounts` | Customer accounts (Individual, Household, Corporate) | `owner_user_id`, `lower(display_name)` |
 | `contacts` | Individual contact details & channels | `account_id`, `mobile_e164`, `lower(email)` |
 | `contact_channels` | Normalized phone/email endpoints | `contact_id`, `normalized_value` |
@@ -28,16 +27,28 @@ The system consists of 20+ core tables using UUID/ULID primary keys:
 | `tasks` | Action queue tasks (Calls, Renewals, Followups) | `owner`, `due_at`, `status`, `priority` |
 | `activities` | Timeline log of all customer interactions | `account_id`, `contact_id`, `actor_user_id` |
 | `calls` | Smartflo telephony call records | `crm_ref_id`, `smartflo_ref_id`, `smartflo_call_id`, `status` |
-| `call_events` | Idempotent telephony webhook event log | `provider_event_id` (Unique hash), `call_id` |
 | `dispositions` | Business call outcome taxonomy | `code` (Unique), `requires_next_task` |
 | `consents` | Opt-in consent register | `contact_id`, `channel`, `purpose` |
-| `suppressions` | DNC and communication suppression list | `contact_id`, `channel`, `expires_at` |
+| `dnc_requests` | Do-not-call requests waiting for a decision. The do-not-call list itself is `contacts.dnc_at` | `contact_id`, `call_id` (Unique), `status` |
+| `task_comments` | Comments on tasks | `task_id`, `user_id` |
+| `leaves` | Leave and cover | `user_id`, `cover_user_id`, `status` |
+| `notifications` | In-app notices | `user_id`, `read_at` |
+| `call_transcripts`, `call_analyses`, `call_reviews` | Transcript, AI review and manager review of a call | `call_id` (Unique) |
+| `telephony_events` | Raw Smartflo webhooks and retry queue | `ref_id`, `processed_at` |
 | `grievances` | Complaint & escalation records | `account_id`, `due_at`, `status` |
 | `audit_events` | Immutable business & security audit trail | `entity_type`, `entity_id`, `actor_user_id`, `timestamp` |
 
 ---
 
+There is no `teams` table: a team is everyone below a person in `users.manager_id`. New columns on `users` and `tasks`, and
+the settings keys, are listed in [Team, access, tasks and schedule](TEAM_ACCESS_AND_SCHEDULE.md#database). These, and the call tables above, are on
+local branches and not live yet.
+
+---
+
 ## 📐 Complete SQL DDL Schema Definition
+
+> This is the original design. The current schema is `prisma/schema.prisma` in `Qura-crm-server`.
 
 ```sql
 -- Enable UUID extension
@@ -48,7 +59,7 @@ CREATE TABLE users (
     id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
     email VARCHAR(255) UNIQUE NOT NULL,
     name VARCHAR(255) NOT NULL,
-    role VARCHAR(50) NOT NULL DEFAULT 'AGENT', -- ADMIN, SUPER_ADMIN, AGENT, MANAGER, COMPLIANCE
+    role VARCHAR(50) NOT NULL DEFAULT 'AGENT', -- SUPER_ADMIN, ADMIN, MANAGER, TEAM_LEAD, AGENT, COMPLIANCE
     smartflo_agent_id VARCHAR(100),
     is_active BOOLEAN DEFAULT TRUE,
     created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,

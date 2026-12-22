@@ -2,7 +2,7 @@
 
 Internal CRM backend API.
 
-Last verified: 2026-10-23
+Last verified: 2026-10-23 (calling, team and access parts: 2026-12-23)
 
 - Remote: `github.com/hsactofit/Qura-crm-server`. **Note**: on 2026-10-23 the laptop's GitHub
   credentials got "Repository not found" for this repo (renamed, transferred or access changed?), while
@@ -21,13 +21,20 @@ audit, analytics, settings.
 ## Modules (from `src/routes`, `src/services`)
 
 Routes: `auth, users, accounts, leads, policies, documents, claims, opportunities, renewals, tasks,
-telephony, callCenter, compliance, analytics, search, settings`.
+telephony, callCenter, compliance, analytics, search, settings, portal, publicEnquiries, team, schedule,
+notifications`.
 Services: `leadImport` (Excel), `leadTracking`, `pdfExtractor` (OpenAI, with text-rule fallback),
 `r2Storage`, `smartfloAdapter`, `callEvents` (webhooks → calls), `callSync` (call records), `callPipeline`
-(recording → transcript → review), `speechToText`, `callAnalysis` (Claude), `callAccess`, `settings`.
-Prisma models (19): User, Account, Contact, Lead, Policy, Claim, ServicingTicket, Document,
-DocumentExtraction, Opportunity, Quote, Task, Activity, Call, Disposition, Grievance, AuditEvent,
-SystemSetting.
+(recording → transcript → review), `speechToText`, `callAnalysis` (Claude), `callAccess`, `settings`, `access` (data scope
+and permissions), `workSchedule`, `workReminders`, `notify`, `dnc`.
+Prisma models (26): User, Account, Contact, Lead, Policy, Claim, ServicingTicket, Document,
+DocumentExtraction, Opportunity, Quote, Task, Activity, Call, CallTranscript, CallAnalysis,
+CallReview, TelephonyEvent, Disposition, Grievance, AuditEvent, SystemSetting, TaskComment, Leave, Notification,
+DncRequest.
+
+Team, access, tasks, leave and notifications (branch `feat/team-access-schedule`, commit `dbe4274`, not pushed or
+deployed): [how it works](../02-architecture/crm/TEAM_ACCESS_AND_SCHEDULE.md),
+[status](../04-tracking/CALLING_AND_TEAM_TRACKER.md).
 
 ## Delivery timeline (git)
 
@@ -44,7 +51,8 @@ SystemSetting.
 - `npm run test:telephony` covers the calling suite against stand-ins for Smartflo, ElevenLabs and Claude, on an
   empty scratch database. Not yet checked against the real services.
 - `npm run test:e2e` (lead → call → follow-up → close + permissions) exists. Not yet run against hs-minim1.
-- No unit tests.
+- `npm run test:team` covers team, access, tasks, leave, sign-in and hidden numbers in the same way.
+- Latest results: [tracker](../04-tracking/CALLING_AND_TEAM_TRACKER.md#test-runs). No unit tests.
 
 ## Known gaps / risks
 

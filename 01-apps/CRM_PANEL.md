@@ -49,4 +49,17 @@ lead-linked policy PDF upload, lead details.
 - **Setup** (admins): keys, employee ↔ Smartflo agent links, webhook addresses, call-record import, quality rules,
   calling hours.
 - Incoming-call pop-up for linked employees; the dialer shows customer history, a checklist, hang up and transfer.
-- Agents see their own calls; managers and compliance see all.
+- Agents see their own calls, team leads their team's, managers and compliance all.
+
+## Team, access, tasks and schedule (branch `feat/team-access-schedule`, `f826b57`, not pushed)
+
+- Permissions are read from the server: `can()` and `hasTeam` in `useAuth()`.
+- **Tasks**: own, team and given by me; comments, history, repeats, moving several at once.
+- **Schedule**: day, week, month and team calendar. **Leave**: ask, approve, cover.
+- **Renewal calls** under Calls, do-not-call decisions under Consents & DNC, notification bell in the header.
+- **Settings**: users, hierarchy, access per role, working hours and holidays, handing work over.
+- First sign-in asks for a new password. After a session ends, signing in returns to the same page.
+- Dates and times are always India time (`src/lib/format.ts`), whatever the computer's clock says.
+- On phones and small tablets the menu starts as icons.
+- Status per screen: [tracker](../04-tracking/CALLING_AND_TEAM_TRACKER.md).
+- Rules behind the screens: [Team, access, tasks and schedule](../02-architecture/crm/TEAM_ACCESS_AND_SCHEDULE.md).

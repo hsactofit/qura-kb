@@ -6,6 +6,8 @@ Newest first. One line per change: date — server/scope — what — who.
 
 - crm-server env — `SMARTFLO_CALLER_ID`, `SMARTFLO_SYNC_INTERVAL_MINUTES`, `ELEVENLABS_API_KEY`, `ANTHROPIC_API_KEY` added to the
   template for the calling suite. Not on the server yet. — Claude Code for Himanshu
+- crm-server env — `WORK_REMINDER_INTERVAL_SECONDS` added to the template (task reminders). Not on the server yet;
+  the default of 60 applies without it. — Claude Code for Himanshu
 
 ## 2026-12-22
 

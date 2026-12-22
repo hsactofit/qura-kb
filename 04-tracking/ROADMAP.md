@@ -5,7 +5,7 @@ repositories. Target dates are separate from actual completion (see
 `COMPLETION_LOG.md`). Use `TBD` where no date is agreed. Status vocabulary is in
 `00-overview/STATUS_RULES.md`.
 
-Last verified: 2026-10-20
+Last verified: 2026-10-20 (M10 and M11 added 2026-12-23)
 
 ## Milestones
 
@@ -20,6 +20,11 @@ Last verified: 2026-10-20
 | M7 Live DB + end-to-end verification (Phases 6–7) | cross | In Progress | TBD | — | Active branch `phase-6-7-testing-and-db-integration`; no e2e evidence |
 | M8 Deferred portal features (claims submit, invoices, coverage engine, admin invites, email, PII encryption, sessions table) | client-server | Planned/Backlog | TBD | — | README deferred list |
 | M9 KB service definition + scaffold | qura-kb | Blocked (needs scope decision) | TBD | — | Near-empty repo |
+| M10 CRM calling suite (Smartflo, transcripts, AI review) | CRM server + panel | In Progress: tested with stand-ins; no real call yet | TBD | — | Commits `def2f46`, `7ce1660`; local, not pushed |
+| M11 CRM team, access, tasks and schedule | CRM server + panel | In Progress: written and tested locally; not checked by a person | TBD | — | Commits `dbe4274`, `f826b57`; local, not pushed |
+
+M11 is built on M10, so M10 merges first. Details and the go-live list: [tracker](CALLING_AND_TEAM_TRACKER.md). New ideas:
+[suggestions](SUGGESTIONS.md).
 
 ## Dependency graph (milestone level)
 

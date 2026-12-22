@@ -26,6 +26,7 @@ Last verified: 2026-10-20
 | R-6 | Dates | All commit dates cluster on two days; no acceptance (L3) dates exist | — / Med | Record senior acceptance explicitly going forward |
 | R-7 | Branching | Both portal repos have unmerged `phase-6-7-testing-and-db-integration` ahead of `main` | Low / Med | Confirm merge/release intent |
 | R-8 | External dep | Policy extraction depends on an OpenAI-compatible endpoint + key | Low / Med | Degrades honestly to manual entry when absent; test the live path |
+| R-9 | CRM calls — privacy | Recordings are kept with no end date, and the audio can contain card, OTP and Aadhaar numbers even though the transcript hides them | Med / High | Decide how long to keep recordings and how customers are told (SUG-001, SUG-002 in [suggestions](SUGGESTIONS.md)) before going live |
 
 ## Decisions required from the senior
 

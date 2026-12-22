@@ -117,3 +117,14 @@ schema apply. Constraint and JSONB behaviour under real API traffic is still par
 | CRM-22 | CRM server | `POST /api/v1/public/enquiries` (header `X-Site-Key` = `WEBSITE_LEAD_KEY`): new lead `WEBSITE_INQUIRY` + urgent first-contact task via assignment matrix; repeat enquiry adds a call-back task to the open lead; DNC suppressed | Done (L3: 2026-11-24 live test lead created, source Website inquiry, auto-assigned, follow-up task) | High | Claude | `WEBSITE_LEAD_KEY` set on hs-minim1 and matches the site |
 | SITE-2 | Site | Rotate the site key: it is hard-coded in `config.server.ts` (in git). New key → `WEBSITE_LEAD_KEY` (CRM) + `QURA_CRM_SITE_KEY` (site host), drop the hard-coded fallback | Open | Medium | | change both sides together |
 
+### 2026-12-23 — CRM calling suite, team, access, tasks and schedule
+
+Each feature has its own line in the [tracker](CALLING_AND_TEAM_TRACKER.md). Ideas are in [suggestions](SUGGESTIONS.md).
+
+| ID | Area | Item | Status | Priority | Owner | Notes |
+|---|---|---|---|---|---|---|
+| CRM-23 to CRM-32 | CRM server + panel | Calling suite: calls, log, recordings, transcripts, AI and manager review, live calls, performance, setup | In Progress (server L1, screens L0) | High | Claude | `def2f46`, `7ce1660`; `test:telephony` 63 of 63 on 2026-12-23; needs keys (INFRA-18) and real calls |
+| CRM-33 to CRM-45 | CRM server + panel | Reporting line, access, tasks, schedule, leave, reminders, notifications, renewal call list, do-not-call requests, hidden numbers, sign-in rules, handover | In Progress (server L1, screens L0) | High | Claude | `41288c0`, `dbe4274`, `9648ce1`, `f826b57`; `test:team` 182 of 182 on 2026-12-23; needs a person's check |
+| CRM-46 | CRM server | My Day and its badge use the server's clock for "today"; Tasks uses India time | Completed (L1) | Medium | Claude | Fixed in `dbe4274` and `f826b57`; `test:team` also passes with the server in UTC |
+| CRM-47 | CRM server | `customers.viewAll` read only, new `customers.editAll`, sign-in limit per email and network address, leave approved only from above or with full scope, no leads for a colleague's customer | Completed (L1) | High | Claude | `dbe4274`; `test:team` |
+| CRM-48 | CRM server | Automated tests for access rules, leave, tasks, reminders and hidden numbers | Completed (L1) | High | Claude | `scripts/e2e-team.ts` in `dbe4274` |
