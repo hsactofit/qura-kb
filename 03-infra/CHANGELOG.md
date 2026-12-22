@@ -2,6 +2,12 @@
 
 Newest first. One line per change: date — server/scope — what — who.
 
+## 2026-12-22
+
+- pseb `algoclient2` — nginx now serves 443 with a temporary self-signed cert; PSEB IT forwards
+  `27.107.5.106:8015` to it, so UAT and prod APIs are reachable from the internet. Unknown hostnames get no response. — Claude Code for Himanshu
+- pseb `algoclient2` — Root LV extended online from 48 GB to 97 GB. — Claude Code for Himanshu
+
 ## 2026-12-21
 
 - pseb `algoclient2` (172.16.1.19) — New Qura UAT + prod host, images only (no source on the server). Docker 28.1.1,

@@ -63,6 +63,13 @@ chown -R root:root "$ROOT/bin"
 
 # nginx
 install -m 644 "$SRC/pseb/nginx/qura-proxy.conf" /etc/nginx/snippets/qura-proxy.conf
+install -m 644 "$SRC/pseb/nginx/qura-tls.conf" /etc/nginx/snippets/qura-tls.conf
+mkdir -p /etc/nginx/ssl
+if [ ! -f /etc/nginx/ssl/qura-temp.key ]; then
+  (umask 077; openssl req -x509 -newkey rsa:2048 -nodes -days 90 -subj "/CN=qurainsure.com" \
+    -addext "subjectAltName=DNS:*.qurainsure.com" \
+    -keyout /etc/nginx/ssl/qura-temp.key -out /etc/nginx/ssl/qura-temp.crt)
+fi
 install -m 644 "$SRC/pseb/nginx/qura.conf" /etc/nginx/sites-available/qura.conf
 ln -sf /etc/nginx/sites-available/qura.conf /etc/nginx/sites-enabled/qura.conf
 nginx -t && systemctl reload nginx
