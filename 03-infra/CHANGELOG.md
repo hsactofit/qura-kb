@@ -4,6 +4,8 @@ Newest first. One line per change: date — server/scope — what — who.
 
 ## 2026-12-23
 
+- crm-server keys — `infra/scripts/set-keys.sh` sets the calling and Claude keys from a laptop. Tested against a stand-in
+  server; not yet used to save on hs-minim1. — Claude Code for Himanshu
 - crm-server env — `SMARTFLO_CALLER_ID`, `SMARTFLO_SYNC_INTERVAL_MINUTES`, `ELEVENLABS_API_KEY`, `ANTHROPIC_API_KEY` added to the
   template for the calling suite. Not on the server yet. — Claude Code for Himanshu
 - crm-server env — `WORK_REMINDER_INTERVAL_SECONDS` added to the template (task reminders). Not on the server yet;

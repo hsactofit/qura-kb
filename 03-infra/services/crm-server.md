@@ -36,8 +36,9 @@ No CORS is needed because the browser only talks to the panel's own origin.
 
 ## Turning on calling
 
-1. Fill `SMARTFLO_API_TOKEN`, `SMARTFLO_WEBHOOK_SECRET`, `ANTHROPIC_API_KEY` and `ELEVENLABS_API_KEY` in
-   `~/qura-server/env/crm-server.env`, then `scripts/deploy.sh crm-server --force`.
+1. On your own Mac, run `infra/scripts/set-keys.sh` in Terminal. It asks for the Smartflo, ElevenLabs and Claude keys,
+   saves them in `~/qura-server/env/crm-server.env` over SSH and restarts the CRM. `--status` shows which keys are set.
+   It does not deploy new code.
 2. In the CRM, **Calls → Setup** (admins): check the four keys, read agents from Smartflo, link each employee.
 3. In the Smartflo portal, API Connect → Webhook, add one webhook per trigger. POST, JSON, header
    `X-Smartflo-Secret` = the webhook secret. Base:
