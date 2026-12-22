@@ -63,3 +63,60 @@ deployed): [how it works](../02-architecture/crm/TEAM_ACCESS_AND_SCHEDULE.md),
 - Smartflo calling is built (branch `feat/smartflo-calling-suite`) but waits for keys; payloads follow Smartflo's
   documentation and still need a real call to confirm. R2 uploads need real credentials.
 - `Qura-crm-kb/05` task tracker is stale: tasks are unchecked though the code exists.
+
+## Insurance Quotation Desk (2026-12-23, branch `feat/quotation-desk`, not merged)
+
+See also: [QUOTATION_DESK](../02-architecture/crm/QUOTATION_DESK.md) (full design), [QUOTATION_DESK_GUIDE](../08-runbooks/QUOTATION_DESK_GUIDE.md) (how to use it), [ADR-003](../06-decisions/ADR-003-quotation-desk.md) (why).
+
+Status: built and checked locally (`tsc` OK, API smoke test 54/54 on a fresh throwaway Postgres with the production
+role layout, portal → CRM run 18/18; re-run 2026-12-23 on the committed code). Committed and pushed on branch
+`feat/quotation-desk` (commit `77a5749`); **not merged into `main` and not deployed.** Tracking: [CRM_TASK_TRACKER](../04-tracking/CRM_TASK_TRACKER.md)
+CRM-100 to CRM-119, X-4.
+
+**New files**
+- `src/routes/quotations.ts`, mounted at `/api/v1/quotations` (`src/index.ts`). Endpoints: `GET /options`,
+  `POST /read-policy`, `GET /saved-policies`, `POST /` (raise; 409 `DUPLICATE_REQUEST` if the same vehicle
+  or policy has an open request from the last 45 days), `GET /`, `GET /summary` (sidebar badge),
+  `GET /analytics` (Insights), `GET /:id`, `POST /:id/start`, `POST /:id/messages`, `PUT /:id/insurers`,
+  `POST /:id/offers`, `PATCH /:id/offers/:offerId`, `DELETE /:id/offers/:offerId`, `POST /:id/complete`,
+  `POST /:id/customer-update`, `POST /:id/reassign`, `POST /:id/cancel`.
+- `src/services/quoteDesk.ts`: request statuses (`QR_STATUSES`), customer statuses, delay reasons,
+  `QR-0001` style numbers, least-busy desk assignee, events, desk and follow-up tasks, turnaround, and
+  `workingDue` (due time counted in office hours only).
+- `src/services/quoteExtractor.ts`: reads insurer quote PDFs (premium, IDV, NCB, add-ons, add-on prices);
+  canonical add-on names (`canonicalCover`). Uses OpenAI when a key is set, else basic text rules.
+- `src/services/quoteReminders.ts`: **background job**. Started from `src/index.ts`; runs on the renewal
+  reminder interval. The day before an insurer quote's "valid until" date, it opens a follow-up task for
+  the employee and adds a `QUOTE_EXPIRING` note to the request. It checks for an existing reminder by offer id
+  and date, so each offer gets one reminder per date (checked 2026-12-23).
+- `scripts/close-verify-tasks.ts`: one-off, closes old open "Verify policy" tasks.
+
+**Changed files**: `prisma/schema.prisma`, `src/index.ts`, `src/routes/documents.ts`, `src/routes/portal.ts`,
+`src/routes/settings.ts`, `src/routes/tasks.ts`, `src/routes/users.ts`, `src/services/clientSync.ts`,
+`src/services/pdfExtractor.ts`, `src/services/settings.ts`.
+
+**Database (Prisma)**: new models `QuoteRequest` (`quote_requests`), `QuoteOffer` (`quote_offers`, with
+`addOnPremiums` and `validUntil`), `QuoteRequestEvent` (`quote_request_events`); new `Document.quoteRequestId`;
+new role `BACK_OFFICE`; new `User.branch`. Converting a request files the new policy, marks the previous
+policy `superseded` (if it was `active` or `expired`) and sets the account lifecycle to `CLIENT`.
+
+**Setting** `quote_desk` (Admin → Quotation desk): `assigneeIds`, `tatHours` (default 4), `defaultInsurers`,
+`branches`, `officeStart` / `officeEnd` (default 10:00–19:00), `workDays` (default Mon–Sat),
+`commissionPct` (per insurer). Read and saved through `src/routes/settings.ts`.
+
+**No "verify policy" step any more**: policies uploaded by staff or by clients on the portal are saved at
+once. Portal sync no longer creates verify tasks. `POST /documents/:id/verify` stays as "save changes".
+Staff upload (`src/routes/documents.ts`) refuses a PDF whose read policy number already belongs to a different
+customer (409 `DUPLICATE_POLICY`, nothing stored); a re-upload for the same customer links to that customer's
+existing policy (checked 2026-12-23).
+
+**Portal quote picks**: `src/services/clientSync.ts` reads `client.quote_choices` (skips quietly if that
+table does not exist yet) and imports each pick once: event `CUSTOMER_CHOSE`, customer status `INTERESTED`,
+the pick becomes the recommended quote, and a "collect payment" follow-up task is opened.
+
+**Env vars (names only)**: `OPENAI_API_KEY` or `OPENAI_KEY`, `OPENAI_MODEL` (quote PDF reading);
+`RENEWAL_REMINDER_INTERVAL_MINUTES` (also drives quote reminders); `CLIENT_SYNC_INTERVAL_SECONDS` (portal
+sync, incl. quote picks). No new env vars were added for this feature.
+
+**Deploy**: `npm run db:push`, then set up Admin → Quotation desk. See
+[ROADMAP](../04-tracking/ROADMAP.md) M12.
