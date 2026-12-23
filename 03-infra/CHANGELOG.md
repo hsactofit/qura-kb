@@ -2,6 +2,12 @@
 
 Newest first. One line per change: date — server/scope — what — who.
 
+## 2026-12-24
+
+- hs-minim1 crm-server — `bb901e9` live and healthy: delete and restore for opportunities and client requests, lead sources in
+  settings, empanelled companies per category, agent from the sheet. Adds two empty columns. Database backed up first. CRM panel
+  `ea2d029` live on Vercel. Not on the pseb server yet. — Claude Code for Himanshu
+
 ## 2026-12-23
 
 - pseb `algoclient2` prod crm-server — `prod-live` → `251267d`: quotation desk assignment fallback (desk people → Back Office →

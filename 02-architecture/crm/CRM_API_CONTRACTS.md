@@ -91,8 +91,8 @@ be in any of the first 20 rows, or missing.
 | Endpoint | Body | Answer |
 |---|---|---|
 | `POST /api/v1/leads/import/parse` | multipart `file`, `raw=1` | `{ fileName, sheets[{ name, kind, importable, problem, columns[{ header, label, field, by, mappedTo }], rows, validCount }], ai, fields }`. Saves nothing |
-| `POST /api/v1/leads/import/preview` | up to 500 rows | The rows as they would be saved, each with `error` if it would be skipped. Saves nothing |
-| `POST /api/v1/leads/import` | up to 50 rows, `columns`, `kind`, `source`, `assignedTo`, `matchCallers` | What was added and what was skipped, with the reason. Imports run one at a time: a second one waits |
+| `POST /api/v1/leads/import/preview` | up to 500 rows | The rows as they would be saved, each with `error` if it would be skipped, and `agent` when the sheet names a CRM user. Saves nothing |
+| `POST /api/v1/leads/import` | up to 50 rows, `columns`, `kind`, `source`, `assignedTo`, `matchCallers` (on unless `false`; needs `leads.assign`; only people you may assign to) | What was added and what was skipped, with the reason. Imports run one at a time: a second one waits |
 
 - `by` is `name` (known column name) or `ai`. `ai` for the whole file is `not_needed`, `used`, `off` (no key) or `failed`.
 - `kind` is `leads` or `policies`. Rows need a name and a mobile. Policies also need the policy number. A sheet with both a policy number and a closure date column starts as `policies`.
@@ -103,7 +103,9 @@ be in any of the first 20 rows, or missing.
 - A row for a colleague's customer is skipped with the [neutral message](#record-lifecycle-rules).
 
 ### 💼 Opportunity (Deal) APIs
-- `GET /api/v1/opportunities`, `POST /api/v1/opportunities`: List and create.
+- `GET /api/v1/opportunities`, `POST /api/v1/opportunities`: List and create. `?view=deleted` lists the deleted ones (admins).
+- `POST /api/v1/opportunities/delete` and `/restore` (admins): `{ ids }`, up to 500. Returns `{ updated }`. An unknown id changes nothing (404). Audited.
+- `GET /api/v1/portal/requests?status=deleted` (admins), `POST /api/v1/portal/requests/delete` and `/restore` (admins): `{ ids }` are the task ids. An open request is cancelled, and reopened on restore. The portal itself is not changed.
 - `PATCH /api/v1/opportunities/:id` **(RL)**: `categoryId, type, estimatedPremium, expectedCloseDate, ownerUserId`.
 - `PATCH /api/v1/opportunities/:id/stage`: `{ stage, estimatedPremium? }`. **(RL)** adds `lostReason`, required for `CLOSED_LOST`. `closedAt` is set on closing and cleared on reopening.
 
@@ -330,8 +332,9 @@ already has a quotation open for this vehicle or policy. Ask your manager."
 
 | Endpoint | Change |
 |---|---|
-| `GET /api/v1/settings` | Adds `quote_desk` to the response |
-| `PUT /api/v1/settings/quote_desk` (admins) | New key. Validates: `assigneeIds` active users; `tatHours` 0.5–168; `defaultInsurers` and `commissionPct` keys known insurer codes; commission 0–50 %; `officeStart`/`officeEnd` `HH:MM` with end after start; `workDays` 0–6, at least one; `branches` max 50. Shape in [CRM_DATABASE_SCHEMA](CRM_DATABASE_SCHEMA.md#system_settings-key-quote_desk) |
+| `GET /api/v1/settings` | Adds `quote_desk` and `lead_sources` to the response |
+| `PUT /api/v1/settings/lead_sources` (admins) | `[{ code, name, active }]`. A row without `code` is new and gets one. Saved codes cannot be left out, only renamed or switched off. Names are unique and at least one is active |
+| `PUT /api/v1/settings/quote_desk` (admins) | New key. Validates: `assigneeIds` active users; `tatHours` 0.5–168; `defaultInsurers` and `commissionPct` keys known insurer codes; commission 0–50 %; `officeStart`/`officeEnd` `HH:MM` with end after start; `workDays` 0–6, at least one; `branches` max 50; `empanelled` is category → insurer codes (left out = keeps what is saved). `POST /quotations`, `PUT /quotations/:id/insurers` and a new insurer on `POST /quotations/:id/offers` answer 400 for a company outside the category's list. Shape in [CRM_DATABASE_SCHEMA](CRM_DATABASE_SCHEMA.md#system_settings-key-quote_desk) |
 | `POST/PATCH /api/v1/users` | Accept and return `branch` |
 | `POST /api/v1/documents/upload` | **No verify step.** The policy is created at once from what was read (or linked to an existing policy with the same number), `verified_at` set; response adds `policy`. Lead moves to `POLICY_RECEIVED`. The `%PDF` marker may be anywhere in the first 1 KB |
 | `GET /api/v1/documents/pending` | Now means "recent policy uploads, last 30 days" (max 30), a shortcut to reopen and correct one; nothing waits on it. `?source=CLIENT_PORTAL` = portal uploads only |

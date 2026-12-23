@@ -370,6 +370,7 @@ Admin → Quotation desk, `src/app/dashboard/admin/page.tsx`). Admins only.
 | `branches` | Ahmedabad | up to 50 names (offered when setting up users) |
 | `officeStart` / `officeEnd` | 10:00 / 19:00 | HH:MM, end after start |
 | `workDays` | 1–6 (Mon–Sat; 0 = Sunday) | at least one |
+| `empanelled` | {} | category → known insurer codes. With a list, only those companies can be asked; empty = all. The usual companies are ticked if the list has them, else the whole list |
 | `commissionPct` | {} | insurer code → 0 to 50 %, blank = not tracked |
 
 Env vars used: `OPENAI_KEY` / `OPENAI_API_KEY`, `OPENAI_MODEL`, `RENEWAL_REMINDER_INTERVAL_MINUTES`,

@@ -63,6 +63,7 @@ first design and does not have these. Why: [ADR-004](../../06-decisions/ADR-004-
 | `leads` | `merged_into_id` | The lead this one was merged into |
 | `accounts` | `archived_at`, `archived_by_id`, `archive_reason` | As for leads. Customers have no delete |
 | `opportunities` | `lost_reason`, `closed_at` | Why and when a deal closed |
+| `opportunities`, `tasks` | `deleted_at` | Deleted by an admin (2026-12-24). Hidden, never erased. On `tasks` it is used for client requests only |
 | `servicing_tickets` | `description`, `policy_id`, `owner_user_id`, `created_by_id`, `resolved_at`, `updated_at` | |
 | `grievances` | `subject`, `description`, `priority`, `policy_id`, `owner_user_id`, `created_by_id`, `resolved_at`, `updated_at` | |
 
@@ -433,3 +434,9 @@ There is no Prisma migrations folder; the schema is pushed. On the CRM server: `
 New `crm` tables become readable by the portal role through the existing default privileges in
 `infra/postgres/shared-db.sql` (as long as the push runs as the `crm` schema owner role) — **provisional**: confirmed on a
 test DB with the production role layout (portal→CRM end-to-end 18/18, 2026-12-23), not yet on hs-minim1.
+
+### `system_settings` key `lead_sources`
+
+A list of `{ code, name, active }` (`LeadSource` in `src/services/settings.ts`). `leads.source` holds the code. The system also
+writes `EXCEL_IMPORT`, `BULK_CSV_IMPORT`, `POLICY_UPLOAD` and `INBOUND_CALL`, which are not in the list. `quote_desk` also has
+`empanelled`: category code → insurer codes. A category that is missing offers every company.

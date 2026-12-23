@@ -19,6 +19,8 @@ running it. Status words are in [STATUS_RULES](../00-overview/STATUS_RULES.md).
 | `Qura-crrm-panel` | `8a8bfc3` | Vercel |
 | `Qura-client-panel` | `e394067` | Vercel |
 
+**2026-12-24:** CRM-L-99 to CRM-L-102 are live: server `bb901e9` on hs-minim1, panel `ea2d029` on Vercel. Not on the pseb server yet.
+
 | Check (automatic, on the released version, 2026-12-23) | Result |
 |---|---|
 | CRM server, main flows (`scripts/e2e.ts`) | 93 of 93 |
@@ -31,6 +33,7 @@ running it. Status words are in [STATUS_RULES](../00-overview/STATUS_RULES.md).
 | Portal server (`pytest`) | 275 passed |
 | Portal panel (`vitest`) | 73 passed |
 | CRM panel | Type check and build pass. 34 pages open without errors at desktop and phone width, on test data (admin) |
+| CRM server, the four requests of 2026-12-24 (`scripts/e2e-requests.ts`, new) | 68 of 68 on 2026-12-24. The other seven server suites passed again that day |
 | Upgrade of older databases | Three older schemas upgrade with row counts unchanged |
 
 **Not done yet:**
@@ -159,9 +162,14 @@ row below.
 | CRM-L-93 | Quotations | Searching quotations by phone number crashed | A long number was read as a request number | Long numbers are looked up as a phone only | Completed (L1) |
 | CRM-L-94 | Policies | Without AI, the customer's mobile was not read from the PDF | The text rules did not look for it | A number labelled "Mobile" is read | Completed (L1) |
 | CRM-L-98 | Policies | `/dashboard/verify` and "check policy details" tasks were still around after the step was dropped | Only the menu link and the task creation had been removed | The page is deleted and old bookmarks open the upload page. The endpoint is now `POST /documents/:id/corrections` (`/verify` still answers for old screens). Open old tasks close by themselves within the hour | Completed (L1) |
+| **Asked for by the team, 2026-12-24** | | | | | |
+| CRM-L-99 | Opportunities, Client Requests | Old entries could not be cleared | There was no delete | Admins delete one or several, and restore them from "Deleted". Nothing is erased. Leads, policies and quotations stay. A deleted renewal deal is not raised again by the reminders. A deleted client request stays visible to the client on the portal, and a new message from them comes in as new work | Completed (L1) |
+| CRM-L-100 | Quotations | Every insurer was offered for every category | There was no list per category | Settings → Quotation desk → "Empanelled companies by category". Once a category has a list, only those companies can be asked. Without a list all are offered. **The lists still have to be entered** | Completed (L1), data pending |
+| CRM-L-101 | Leads | The sources were fixed in the code, without fresh lead, renewal or management reference | The list was a constant in the panel | Settings → Lead sources: add, rename, switch off. Leads show their source and can be filtered by it | Completed (L1) |
+| CRM-L-102 | Import | Rows did not always go to the agent named in the sheet | Few column names were known, only first names matched, and only when leads were shared automatically | More column names, and matching on full name, unique first name, initials or email. The check step shows who gets each row and which names match nobody | Completed (L1) |
 | **Still open** | | | | | |
 | CRM-L-95 | Policies | Finding a customer by vehicle number reads whole tables, so it gets slower as they grow | The number is inside the JSON details, without an index | Store the registration number in its own indexed column (from the review, not fixed) | Open |
 | CRM-L-96 | Client portal | After a client uploads a renewal, an open renewal deal stays at its first stage (`QUALIFICATION`) | The sync closes the renewal task but not the deal | To be decided. Until then, close the deal by hand | Open |
 | CRM-L-97 | Client portal | Two renewals of one policy between two syncs leave only the latest in the CRM history | The CRM keeps the term it had, not the one in between | To be decided. The portal keeps every term | Open |
 
-Never reuse a number. New issues start at CRM-L-99.
+Never reuse a number. New issues start at CRM-L-103.

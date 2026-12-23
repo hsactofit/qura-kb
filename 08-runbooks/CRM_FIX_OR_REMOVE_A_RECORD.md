@@ -15,6 +15,7 @@ For everyone who uses the CRM. No technical knowledge needed.
 | The customer chose someone else | Set the lead's status to **Lost**, with the reason |
 | It is old and in the way | [Archive it](#archive-and-restore) |
 | It is a test entry or a mistake with nothing in it | Ask an administrator to [delete it](#delete-a-lead-administrators) |
+| An old opportunity or client request is in the way | Ask an administrator to [delete it](#delete-opportunities-or-client-requests-administrators) |
 | A policy ended early | [Cancel the policy](#cancel-a-policy) |
 | The customer dropped a claim | [Withdraw the claim](#withdraw-a-claim) |
 | I have a list of leads in Excel | [Import the sheet](#import-a-sheet) |
@@ -31,6 +32,7 @@ Everything you change is recorded with your name, the time, and the old and new 
 | Edit, archive, restore from the archive | Yes. A customer: only if they are yours. Your manager can do it too | |
 | Merge leads | Yes, for the same person or mobile number. Others need permission to assign leads | |
 | Delete a lead, see the bin, restore from the bin | | Yes |
+| Delete or restore opportunities and client requests | | Yes |
 | Remove a contact or a claim document | | Yes |
 | Delete a customer | Nobody. Archive instead | |
 
@@ -122,6 +124,21 @@ Two **customers** cannot be merged. Tell an administrator.
 
 Change the status and give the reason. Its open deals close too: as won if the lead is **Won**, otherwise as lost.
 If a lead is reopened later, reopen the deal yourself in **Opportunities & Quotes**.
+
+## Delete opportunities or client requests (administrators)
+
+1. Open **Opportunities & Quotes** or **Client Requests**. For old opportunities choose **Closed (won and lost)**. For old
+   requests choose **Done**.
+2. Tick the ones to remove, or **Select all**. Choose **Delete** and confirm.
+3. A mistake? Open **Deleted**, tick them and choose **Restore**.
+
+Answer an open client request before deleting it. The client still sees it on the portal and is waiting.
+
+## Lead sources and empanelled companies (administrators)
+
+- **Settings → Lead sources:** add a source, rename one, or switch one off.
+- **Settings → Quotation desk → Empanelled companies by category:** choose a category, tick its companies, and save at the
+  bottom. A category with nothing ticked offers every company.
 
 ## Cancel a policy
 
