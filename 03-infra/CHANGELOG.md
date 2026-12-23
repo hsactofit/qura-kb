@@ -4,6 +4,8 @@ Newest first. One line per change: date — server/scope — what — who.
 
 ## 2026-12-23
 
+- hs-minim1 — client-server `f039f7a` and crm-server `6c3823b` (record lifecycle, privacy between employees, import, bulk policy
+  upload) live and healthy. Database backed up first. CRM panel `8a8bfc3` and client panel `e394067` live on Vercel. — Claude Code for Himanshu
 - hs-minim1 — Colima VM memory raised from 3 GB to 5 GB (live since today; now also the default after a reboot),
   because a second, separate compose project runs on this machine. — Claude Code for Himanshu
 - hs-minim1 crm-server — `dbe4274` (calling suite, team, access, tasks, schedule) live and healthy. Database backed up first. — Claude Code for Himanshu

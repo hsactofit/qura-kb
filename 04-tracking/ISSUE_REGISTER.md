@@ -137,7 +137,7 @@ the open items that remain.
 
 | ID | Repo | Area | Title | Type | Status | Priority | Owner | Created | Target | Dependencies | Evidence | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| X-6 | cross | Release | Commit, review, merge and deploy the quotation desk (4 repos; see ROADMAP M12 steps 1–8) | Task | In Progress | High | Himanshu | 2026-12-23 | TBD | CRM-100 to CRM-119, X-4 | Step 1 done 2026-12-23: committed and pushed on `feat/quotation-desk` in all four repos: `Qura-crm-server` `77a5749`, `Qura-crrm-panel` `9c41efb`, `qura-client-server` `62bf037`, `Qura-client-panel` `7c7086f` | Not merged, nothing deployed. Remaining: open PRs and review, merge (R-9, R-13), deploy (`alembic upgrade head` for `0008_quote_choices`, `npm run db:push`, Admin → Quotation desk settings) |
+| X-6 | cross | Release | Commit, review, merge and deploy the quotation desk (4 repos; see ROADMAP M12 steps 1–8) | Task | In Progress | High | Himanshu | 2026-12-23 | TBD | CRM-100 to CRM-119, X-4 | Step 1 done 2026-12-23: committed and pushed on `feat/quotation-desk` in all four repos: `Qura-crm-server` `77a5749`, `Qura-crrm-panel` `9c41efb`, `qura-client-server` `62bf037`, `Qura-client-panel` `7c7086f` | Merged into `main` 2026-12-23 (PRs: Qura-crm-server #1, Qura-crrm-panel #1, qura-client-server #8, Qura-client-panel #1, qura-kb #2) and deployed to UAT; both UAT deploy runs passed. Remaining: production (`prod-live`, owner's call), Admin → Quotation desk settings, owner sign-off |
 | CRM-120 | crm-server + crm-panel | Messaging | Send requisitions and customer messages automatically through the WhatsApp Business API (owner declined WhatsApp from the CRM for now, 2026-12-23; see SUG-013) | Feature | Declined | Medium | TBD | 2026-12-23 | TBD | Owner's WhatsApp Business provider account | Today the panel copies text or opens a `wa.me` prefilled link (`quotations/[id]/page.tsx`, `src/lib/quotations.ts` `requisitionText`) | Needs the owner's provider account |
 | X-5 | cross | Payments | Online payment links for the chosen quote through a payment gateway | Feature | Blocked | Medium | TBD | 2026-12-23 | TBD | Owner's payment-gateway account | Today a portal pick only opens a "collect payment" task (`Qura-crm-server/src/services/clientSync.ts`) | Needs the owner's provider account |
 | CRM-121 | crm-server | Quote reading | Quote PDF reading is weaker without an OpenAI key (falls back to basic text rules and shows a "please check" warning) | Issue | Open | Medium | TBD | 2026-12-23 | TBD | INFRA-18 | `src/services/quoteExtractor.ts` (`openaiConfigured()` fallback to `readWithRules`) | Set `OPENAI_API_KEY` / `OPENAI_KEY`; test with real insurer PDFs |
@@ -147,29 +147,29 @@ the open items that remain.
 ### 2026-12-23 — CRM record lifecycle
 
 One row per group. Every issue is in the [CRM record lifecycle tracker](CRM_LIFECYCLE_TRACKER.md), with
-the test results. Automatic tests pass on the combined build (2026-12-23). The independent review found 18
-problems, 17 of them fixed. The browser check of the CRM screens is still running, the real AI model has never been tried with this
-build, and nothing is committed or deployed: the owner has not approved it yet. CRM-L-37 to 43 are the exception:
-they are live. Decisions: [ADR-004](../06-decisions/ADR-004-record-lifecycle.md).
+the test results. Automatic tests pass on the released version (2026-12-23). The independent review found 18
+problems, 17 of them fixed. The real AI model has never been tried with this
+build. Everything marked Completed is live since 2026-12-23. Decisions: [ADR-004](../06-decisions/ADR-004-record-lifecycle.md).
 
 | ID | Area | Item | Status | Priority | Owner | Notes |
 |---|---|---|---|---|---|---|
-| CRM-L-01 to 09 | Leads | Edit, archive, 30-day bin, merge, "Not a real lead" and "Duplicate", closing a lead closes its deals | In Progress | TBD | TBD | branch `feat/record-lifecycle` |
-| CRM-L-10 to 17 | Customers and contacts | Edit, archive, pages, add and correct contacts | In Progress | TBD | TBD | branch `feat/record-lifecycle` |
-| CRM-L-18 to 23 | Policies | Edit, cancel or lapse with a reason, expire by themselves | In Progress | TBD | TBD | branch `feat/record-lifecycle` |
-| CRM-L-24 to 28 | Deals | Edit, reason and date when lost | In Progress | TBD | TBD | branch `feat/record-lifecycle` |
-| CRM-L-29 to 31 | Claims | Edit, Withdrawn, remove a document | In Progress | TBD | TBD | branch `feat/record-lifecycle` |
-| CRM-L-32 to 36 | Service requests and complaints | New pages and endpoints | In Progress | TBD | TBD | branch `feat/record-lifecycle` |
-| CRM-L-37 to 43 | Users, roles, tasks, schedule | Screens for what the server can already do | In Progress | TBD | `feat/team-access-schedule` (separate session) | listed here for completeness |
-| CRM-L-44 to 48 | Shared UX | Customer search, confirm window, clear states, labels, Suggestions page | In Progress | TBD | TBD | branch `feat/record-lifecycle` |
-| CRM-L-49 | Client portal | Portal shows a withdrawn claim as closed | In Progress | TBD | TBD | `qura-client-server`; deploy it before claims of portal clients are withdrawn |
-| CRM-L-50 to 54 | Reports | Win rate, lost count, open deals and active policies counted correctly | In Progress | TBD | TBD | branch `feat/record-lifecycle` |
-| CRM-L-55 | Audit trail | All record types, plus action and date, in the filter | In Progress | TBD | TBD | combined build |
-| CRM-L-56 to 58 | Import | Sheets with any column names, lead source, no repeats | In Progress | TBD | TBD | combined build; AI matching not tried with the real model |
-| CRM-L-59 to 61, 71 to 73 | Policy upload | Several PDFs at once, check before saving, wrong document, move a policy | In Progress | TBD | TBD | combined build; reading not tried with the real model |
-| CRM-L-62 to 70 | Access | Employees never see a colleague's records; handover closes access | In Progress | TBD | TBD | combined build; 1037 checks over 162 endpoints pass |
-| CRM-L-74 | Client portal | Renewal with the same policy number | In Progress | TBD | TBD | portal server and CRM must be deployed together |
-| CRM-L-75 to 94 | All | Fixes for what the independent review found | In Progress | TBD | TBD | combined build; `scripts/e2e-review.ts` 82 of 82, `scripts/e2e-portal-sync.ts` 67 of 67 |
+| CRM-L-01 to 09 | Leads | Edit, archive, 30-day bin, merge, "Not a real lead" and "Duplicate", closing a lead closes its deals | Completed (L1) | TBD | TBD | live since 2026-12-23 |
+| CRM-L-10 to 17 | Customers and contacts | Edit, archive, pages, add and correct contacts | Completed (L1) | TBD | TBD | live since 2026-12-23 |
+| CRM-L-18 to 23 | Policies | Edit, cancel or lapse with a reason, expire by themselves | Completed (L1) | TBD | TBD | live since 2026-12-23 |
+| CRM-L-24 to 28 | Deals | Edit, reason and date when lost | Completed (L1) | TBD | TBD | live since 2026-12-23 |
+| CRM-L-29 to 31 | Claims | Edit, Withdrawn, remove a document | Completed (L1) | TBD | TBD | live since 2026-12-23 |
+| CRM-L-32 to 36 | Service requests and complaints | New pages and endpoints | Completed (L1) | TBD | TBD | live since 2026-12-23 |
+| CRM-L-37 to 43 | Users, roles, tasks, schedule | Screens for what the server can already do | Completed (L1) | TBD | `feat/team-access-schedule` (separate session) | listed here for completeness |
+| CRM-L-44 to 48 | Shared UX | Customer search, confirm window, clear states, labels, Suggestions page | Completed (L1) | TBD | TBD | live since 2026-12-23 |
+| CRM-L-49 | Client portal | Portal shows a withdrawn claim as closed | Completed (L1) | TBD | TBD | `qura-client-server`; deploy it before claims of portal clients are withdrawn |
+| CRM-L-50 to 54 | Reports | Win rate, lost count, open deals and active policies counted correctly | Completed (L1) | TBD | TBD | live since 2026-12-23 |
+| CRM-L-55 | Audit trail | All record types, plus action and date, in the filter | Completed (L1) | TBD | TBD | live since 2026-12-23 |
+| CRM-L-56 to 58 | Import | Sheets with any column names, lead source, no repeats | Completed (L1) | TBD | TBD | live since 2026-12-23; AI matching not tried with the real model |
+| CRM-L-59 to 61, 71 to 73 | Policy upload | Several PDFs at once, check before saving, wrong document, move a policy | Completed (L1) | TBD | TBD | live since 2026-12-23; reading not tried with the real model |
+| CRM-L-62 to 70 | Access | Employees never see a colleague's records; handover closes access | Completed (L1) | TBD | TBD | live since 2026-12-23; 1037 checks over 162 endpoints pass |
+| CRM-L-74 | Client portal | Renewal with the same policy number | Completed (L1) | TBD | TBD | both servers live since 2026-12-23 |
+| CRM-L-75 to 94 | All | Fixes for what the independent review found | Completed (L1) | TBD | TBD | live since 2026-12-23; `scripts/e2e-review.ts` 82 of 82, `scripts/e2e-portal-sync.ts` 67 of 67 |
+| CRM-L-98 | Policies | The last leftovers of the "verify policy" step are gone | Completed (L1) | TBD | TBD | live since 2026-12-23 |
 | CRM-L-95 | Policies | Customer match by vehicle number reads whole tables | Open | TBD | TBD | needs a stored, indexed registration number |
 | CRM-L-96, 97 | Client portal | Renewal deal stays at its first stage; two renewals between syncs keep only the latest | Open | TBD | TBD | smaller items |
 | X-7 | CRM, portal | Try the real AI model on real sheets and policy PDFs | Open | TBD | TBD | needs the key and sample files without private data |

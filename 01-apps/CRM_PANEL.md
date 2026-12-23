@@ -33,8 +33,7 @@ lead-linked policy PDF upload, lead details.
 
 ## Sales / ops features (2026-10-23, branch `feat/unified-policy-sync`)
 
-- **Client Portal Inbox** (`/dashboard/portal`): policies to verify, client requests with conversation, reply / reply & resolve, sync now.
-- Verify page: portal badge, editable client-facing summary, AI reading preview; *Verify & Notify Client*.
+- **Client Portal Inbox** (`/dashboard/portal`): recent client uploads, client requests with conversation, reply / reply & resolve, sync now.
 - Policy repository: PORTAL / UNVERIFIED badges, **Policy 360** modal (AI reading, docs, opportunities, claims).
 - Accounts: portal badge + live portal identity (email, joined, policies, open requests).
 - My Day: portal tasks link to the inbox; completing one sends the note to the client.
@@ -64,13 +63,13 @@ lead-linked policy PDF upload, lead details.
 - Status per screen: [tracker](../04-tracking/CALLING_AND_TEAM_TRACKER.md).
 - Rules behind the screens: [Team, access, tasks and schedule](../02-architecture/crm/TEAM_ACCESS_AND_SCHEDULE.md).
 
-## Insurance Quotation Desk (2026-12-23, branch `feat/quotation-desk`, not merged)
+## Insurance Quotation Desk (2026-12-23, merged into `main`, live on UAT)
 
 See also: [QUOTATION_DESK](../02-architecture/crm/QUOTATION_DESK.md) (full design), [QUOTATION_DESK_GUIDE](../08-runbooks/QUOTATION_DESK_GUIDE.md) (how to use it), [ADR-003](../06-decisions/ADR-003-quotation-desk.md) (why).
 
 Status: built and checked locally (`next build` OK; browser checks of the form, detail page and comparison
 sheet by a Claude Code session). Committed and pushed on branch `feat/quotation-desk` (commit `9c41efb`);
-**not merged into `main` and not deployed.** The request-detail Cancel button shows only to the raiser and to
+**Merged into `main` 2026-12-23 and deployed to UAT; production (`prod-live`) not deployed yet.** The request-detail Cancel button shows only to the raiser and to
 SUPER_ADMIN, ADMIN and MANAGER, matching the server. No automated tests in this repo. Tracking:
 [CRM_TASK_TRACKER](../04-tracking/CRM_TASK_TRACKER.md) CRM-100 to CRM-119.
 
@@ -104,13 +103,13 @@ accounts, documents/upload, leads/[id], policies, portal, `PolicyDetailModal.tsx
 **Known**: pre-existing lint errors (`react-hooks/set-state-in-effect`), see CRM-123 in
 [ISSUE_REGISTER](../04-tracking/ISSUE_REGISTER.md).
 
-## Record lifecycle, import, upload and access (combined build, In Progress, not live)
+## Record lifecycle, import, upload and access (live since 2026-12-23)
 
 - Edit, archive, restore and merge on leads; edit and archive on customers; edit on contacts, policies, deals and claims.
 - New menu entries: Service Requests, Complaints, Suggestions.
 - **Upload policies** (`/dashboard/documents/upload`, `components/policy-review/`): up to 25 PDFs, 3 read at a time. A filled policy
   card with summary, edit in place and "Next to check". Save one, or all that are ready. "Recent uploads" (30 days) reopens
-  one. The old `/dashboard/verify` page redirects here.
+  one. The `/dashboard/verify` page is deleted; `next.config.ts` sends old bookmarks here.
 - **Import** (`components/import/`): File, Columns, Rows, Result. Marks each column as matched by name, by AI, by you, or extra detail.
 - Buttons follow `canEdit`, `canArchive` and `shared` from the server.
 - Shared parts: `ConfirmDialog` (asks before anything hard to undo) and `AccountPicker` (finds a customer by name or mobile).

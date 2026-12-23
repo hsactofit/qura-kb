@@ -64,13 +64,13 @@ since 2026-12-23): [how it works](../02-architecture/crm/TEAM_ACCESS_AND_SCHEDUL
   documentation and still need a real call to confirm. R2 uploads need real credentials.
 - `Qura-crm-kb/05` task tracker is stale: tasks are unchecked though the code exists.
 
-## Insurance Quotation Desk (2026-12-23, branch `feat/quotation-desk`, not merged)
+## Insurance Quotation Desk (2026-12-23, merged into `main`, live on UAT)
 
 See also: [QUOTATION_DESK](../02-architecture/crm/QUOTATION_DESK.md) (full design), [QUOTATION_DESK_GUIDE](../08-runbooks/QUOTATION_DESK_GUIDE.md) (how to use it), [ADR-003](../06-decisions/ADR-003-quotation-desk.md) (why).
 
 Status: built and checked locally (`tsc` OK, API smoke test 54/54 on a fresh throwaway Postgres with the production
 role layout, portal → CRM run 18/18; re-run 2026-12-23 on the committed code). Committed and pushed on branch
-`feat/quotation-desk` (commit `77a5749`); **not merged into `main` and not deployed.** Tracking: [CRM_TASK_TRACKER](../04-tracking/CRM_TASK_TRACKER.md)
+`feat/quotation-desk` (commit `77a5749`); **Merged into `main` 2026-12-23 and deployed to UAT; production (`prod-live`) not deployed yet.** Tracking: [CRM_TASK_TRACKER](../04-tracking/CRM_TASK_TRACKER.md)
 CRM-100 to CRM-119, X-4.
 
 **New files**
@@ -105,7 +105,8 @@ policy `superseded` (if it was `active` or `expired`) and sets the account lifec
 `commissionPct` (per insurer). Read and saved through `src/routes/settings.ts`.
 
 **No "verify policy" step any more**: policies uploaded by staff or by clients on the portal are saved at
-once. Portal sync no longer creates verify tasks. `POST /documents/:id/verify` stays as "save changes".
+once. Portal sync no longer creates verify tasks. `POST /documents/:id/corrections` saves changes (`/verify` still answers).
+Open old verify tasks are cancelled by the hourly clean-up (`recordCleanup.ts`).
 Staff upload (`src/routes/documents.ts`) refuses a PDF whose read policy number already belongs to a different
 customer (409 `DUPLICATE_POLICY`, nothing stored); a re-upload for the same customer links to that customer's
 existing policy (checked 2026-12-23).
@@ -121,7 +122,7 @@ sync, incl. quote picks). No new env vars were added for this feature.
 **Deploy**: `npm run db:push`, then set up Admin → Quotation desk. See
 [ROADMAP](../04-tracking/ROADMAP.md) M12.
 
-## Record lifecycle, import, upload and access (combined build, In Progress, not live)
+## Record lifecycle, import, upload and access (live since 2026-12-23)
 
 - New routes: `contacts, tickets, grievances, suggestions, policyUploads`. New services: `recordCleanup` (hourly), `servicing`,
   `policyUpload`, `sheetMapper`. `access` decides who sees what, for every route. New models: Suggestion,

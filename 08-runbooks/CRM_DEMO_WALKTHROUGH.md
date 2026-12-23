@@ -18,7 +18,7 @@
 
 Roles come from the logged-in user (there is no client-side role switcher). Agents see only their own leads, tasks and calls; managers and admins see the whole team and can reassign; only admins open System Settings; managers/compliance read the audit trail.
 
-The next version adds team leads, limits agents to their own customers, and lets administrators change what each role may do. It is not live yet: [Team setup](TEAM_SETUP.md).
+Team leads, agents limited to their own customers, and role settings are live since 2026-12-23: [Team setup](TEAM_SETUP.md).
 
 | Login (password `password123`, dev only) | Role |
 | :--- | :--- |

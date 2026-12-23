@@ -3,7 +3,7 @@
 How the CRM decides who sees what, who may do what, and who gets work when someone is away.
 
 Last verified: 2026-12-23, against server commit `dbe4274` and panel commit `f826b57`. Live since 2026-12-23 (server `dbe4274`,
-panel `a2113a4`). The next version changes some rules: [combined build](#changes-in-the-combined-build-not-live-yet). The server part is **L1** (`npm run test:team` passes). The screens
+panel `a2113a4`). Later the same day some rules changed: [combined build](#changes-in-the-combined-build-live-since-2026-12-23). The server part is **L1** (`npm run test:team` passes). The screens
 are **L0**: written and clicked through locally, not yet checked by a person. Current status: [tracker](../../04-tracking/CALLING_AND_TEAM_TRACKER.md).
 Steps for administrators: [Team setup](../../08-runbooks/TEAM_SETUP.md).
 
@@ -58,10 +58,10 @@ start with these defaults, and an administrator can change them.
 - Adding a lead, policy or customer for a mobile number that belongs to a colleague's customer is refused.
 - The server reads role, access and account status on every request. Changes apply at once, without a new sign-in.
 
-### Changes in the combined build (not live yet)
+### Changes in the combined build (live since 2026-12-23)
 
-The team, record lifecycle and quotation desk work are combined in one build. It is tested automatically but not committed or
-deployed ([results](../../04-tracking/CRM_LIFECYCLE_TRACKER.md#where-it-stands)). It is stricter than the table above:
+The team, record lifecycle and quotation desk work are combined in one build. It is live and tested automatically
+([results](../../04-tracking/CRM_LIFECYCLE_TRACKER.md#where-it-stands)). It is stricter than the table above:
 
 | Record | Who sees it |
 |---|---|

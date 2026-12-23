@@ -2,8 +2,7 @@
 
 For everyone who uses the CRM. No technical knowledge needed.
 
-> **Not live yet.** These screens are built and being checked (23 December 2026), so names on screen may differ a little. Check the
-> [tracker](../04-tracking/CRM_LIFECYCLE_TRACKER.md) first. Why it works this way:
+> **Live since 23 December 2026.** Current status: [tracker](../04-tracking/CRM_LIFECYCLE_TRACKER.md). Why it works this way:
 > [ADR-004](../06-decisions/ADR-004-record-lifecycle.md).
 
 ## Which one do I need?

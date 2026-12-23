@@ -46,14 +46,14 @@ The system consists of 20+ core tables using UUID/ULID primary keys:
 ---
 
 There is no `teams` table: a team is everyone below a person in `users.manager_id`. New columns on `users` and `tasks`, and
-the settings keys, are listed in [Team, access, tasks and schedule](TEAM_ACCESS_AND_SCHEDULE.md#database). These, and the call tables above, are on
-local branches and not live yet.
+the settings keys, are listed in [Team, access, tasks and schedule](TEAM_ACCESS_AND_SCHEDULE.md#database). These, and the call tables above, are
+live since 2026-12-23.
 
 ---
 
 ## Record lifecycle fields and statuses
 
-Combined build (2026-12-23), In Progress, not committed and not live. Source: `prisma/schema.prisma`. The SQL further down is the
+Live since 2026-12-23. Source: `prisma/schema.prisma`. The SQL further down is the
 first design and does not have these. Why: [ADR-004](../../06-decisions/ADR-004-record-lifecycle.md).
 
 | Table | New columns | Meaning |
@@ -290,7 +290,7 @@ CREATE INDEX idx_audit_entity ON audit_events(entity_type, entity_id);
 
 ## Quotation desk tables (2026-12-23)
 
-Source: `Qura-crm-server/prisma/schema.prisma`, branch `feat/quotation-desk` (commit `77a5749`, pushed, **not merged**)
+Source: `Qura-crm-server/prisma/schema.prisma`, branch `feat/quotation-desk` (commit `77a5749`; **merged into `main` 2026-12-23** as `d199814`)
 (verification level L2 for the feature as a whole: API smoke test 54/54 on a fresh throwaway Postgres with the production role
 layout and browser checks, re-run 2026-12-23; not deployed). Tracking: `CRM-` quotation desk. Business flow: an employee raises a quotation request, the back office collects
 insurer quotes and sends a comparison, the employee records what the customer said until it is converted or lost.

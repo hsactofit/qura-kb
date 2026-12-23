@@ -109,7 +109,7 @@ The Next.js panel acts as a security reverse proxy in front of the Node.js backe
 
 ## Record lifecycle
 
-In Progress in the combined build, not committed and not live. Decisions: [ADR-004](../../06-decisions/ADR-004-record-lifecycle.md).
+Live since 2026-12-23. Decisions: [ADR-004](../../06-decisions/ADR-004-record-lifecycle.md).
 Fields and statuses: [schema](CRM_DATABASE_SCHEMA.md#record-lifecycle-fields-and-statuses). Endpoints:
 [API](CRM_API_CONTRACTS.md#record-lifecycle-rules).
 
@@ -143,7 +143,7 @@ A lead's status and its place are separate:
 ### Who sees what
 
 One place decides: `services/access.ts`. Every route asks it. Rules:
-[combined build](TEAM_ACCESS_AND_SCHEDULE.md#changes-in-the-combined-build-not-live-yet).
+[combined build](TEAM_ACCESS_AND_SCHEDULE.md#changes-in-the-combined-build-live-since-2026-12-23).
 
 - `accountScope`: the customers a person can open. They own it (or it is their team's), or they have open work on it.
 - `policyScope`, `claimScope`, `documentScope`: which records on that customer they see.

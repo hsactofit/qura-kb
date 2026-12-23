@@ -93,7 +93,7 @@ live PostgreSQL.
    (files in `alembic/versions/`; not described here).
 7. `20261125_0007_0007_phone_verified_at` (phone sign-in; on `main`; not described here).
 8. `20261223_0008_0008_quote_choices` — creates `quote_choices` (2026-12-23, branch `feat/quotation-desk`, commit
-   `62bf037`, not merged; see [Quotes module](#quotes-module-2026-12-23-branch-featquotation-desk)).
+   `62bf037`, merged into `main` as `6a1979f` and applied on UAT 2026-12-23; see [Quotes module](#quotes-module-2026-12-23-branch-featquotation-desk)).
 
 ## Known limitations / deferred (from README + code)
 
@@ -137,7 +137,7 @@ is not reproduced here.)
 ## Quotes module (2026-12-23, branch `feat/quotation-desk`)
 
 Committed and pushed on branch `feat/quotation-desk` (commit `62bf037`, branched from the latest `main`, which
-includes phone/social sign-in and delete-account). **Not merged into `main` and not deployed.**
+includes phone/social sign-in and delete-account). **Merged into `main` 2026-12-23 (`6a1979f`) and deployed to UAT; production (`prod-live`) not deployed yet.**
 
 Lets the client see the insurer quotes their advisor shared from the CRM quotation desk and pick one.
 Flow and sync details: [PORTAL_CRM_SYNC → Quotes shared with the client](../02-architecture/PORTAL_CRM_SYNC.md#quotes-shared-with-the-client-2026-12-23).
@@ -163,14 +163,14 @@ Flow and sync details: [PORTAL_CRM_SYNC → Quotes shared with the client](../02
   9 new tests in `tests/test_quotes_api.py` passed (L1, in-memory fake DB; the quotes SQL against real Postgres is covered
   only by the end-to-end run).
 
-## Renewals and withdrawn claims (2026-12-23, combined build, not committed)
+## Renewals and withdrawn claims (live since 2026-12-23)
 
 - **Renewal with the same policy number** (`app/modules/policies/service.py`, `coverage.py`): the same policy gets the new term instead
   of a "duplicate" answer. The old term is kept in `details.previous_terms` and never sent to the browser. The answer has
   `renewed_from` (a date) and the message "Policy renewed". When it counts as a renewal:
   [sync](../02-architecture/PORTAL_CRM_SYNC.md#the-flows).
 - **Withdrawn claims** show as closed, with the note "Claim withdrawn".
-- No new migration. `pytest`: 275 passed on the combined build (L1). Not deployed.
+- No new migration. `pytest`: 275 passed (L1).
 
 ### No verification step for uploads (2026-12-23)
 

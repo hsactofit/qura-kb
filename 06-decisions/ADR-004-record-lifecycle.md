@@ -1,7 +1,7 @@
 # ADR-004 — Records can be corrected and retired, and nothing important is lost
 
-- Status: Accepted (2026-12-23). Build: In Progress, not live. See the [tracker](../04-tracking/CRM_LIFECYCLE_TRACKER.md)
-- Scope: `Qura-crm-server`, `Qura-crrm-panel`, `qura-client-server`, `Qura-client-panel` (one combined build, not committed yet)
+- Status: Accepted (2026-12-23). Live since 2026-12-23. See the [tracker](../04-tracking/CRM_LIFECYCLE_TRACKER.md)
+- Scope: `Qura-crm-server`, `Qura-crrm-panel`, `qura-client-server`, `Qura-client-panel` (released together)
 
 ## Context
 

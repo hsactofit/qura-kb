@@ -1,6 +1,6 @@
 # Quotation Desk (CRM module)
 
-Status: **Built, committed and pushed; not merged or deployed.** Code is on branch `feat/quotation-desk` in all four
+Status: **Merged into `main` 2026-12-23 and live on UAT; production (`prod-live`) not deployed yet.** Code was built on branch `feat/quotation-desk` in all four
 repos: `Qura-crm-server` (`77a5749`), `Qura-crrm-panel` (`9c41efb`), `qura-client-server` (`62bf037`) and
 `Qura-client-panel` (`7c7086f`) (2026-12-23). Verification: see [Verification](#verification). Why it is built this way:
 [ADR-003](../../06-decisions/ADR-003-quotation-desk.md). How to use it: [Quotation desk guide](../../08-runbooks/QUOTATION_DESK_GUIDE.md).
@@ -238,7 +238,7 @@ request's ref, status, raiser and date. The form shows "QR-… is already open f
 **Open QR-…** and **Raise a new one anyway** (resends with `confirmDuplicate`). Because a revision resets
 `requestedAt`, a revised request counts as recent again.
 
-In the combined build (not live), someone who may not open the existing request is told only that a colleague has one open. No
+Someone who may not open the existing request is told only that a colleague has one open. No
 ref, name or link is shown. Other changes in that build (locks, cover, closed requests):
 [API](CRM_API_CONTRACTS.md#create).
 
@@ -450,4 +450,4 @@ Browser checks of the form, detail page, comparison sheet and portal My Quotes; 
 `next build`, client panel `tsc` and vitest (31 passed), qura-client-server `ruff` and pytest (253 passed on the
 merged code before the new tests, plus 9 new tests in `tests/test_quotes_api.py` passed). Level: **L1** with
 build-session runtime checks. No named human `L2` check and no `L3` sign-off yet. Committed and pushed on
-`feat/quotation-desk` (commits above); not merged or deployed.
+`feat/quotation-desk` (commits above); merged into `main` and deployed to UAT 2026-12-23.

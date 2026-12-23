@@ -43,7 +43,7 @@ All backend endpoints are scoped under `/api/v1/` and return consistent JSON str
 
 ## 🛣 Core REST Endpoint Groups
 
-> **Who can call what** (live since 2026-12-23; the combined build changes some rules): lists return only records the user may see, and
+> **Who can call what** (live since 2026-12-23): lists return only records the user may see, and
 > some actions need a permission. Rules and the endpoints for team, schedule, leave, notifications, task editing,
 > do-not-call requests, the renewal call list and user handover are in [Team, access, tasks and schedule](TEAM_ACCESS_AND_SCHEDULE.md).
 
@@ -53,7 +53,7 @@ All backend endpoints are scoped under `/api/v1/` and return consistent JSON str
 - `POST /api/v1/auth/change-password`: Choose a new password; signs out every other device.
 - `POST /api/v1/auth/logout`: Clear session cookies.
 
-> **Record lifecycle** (combined build, In Progress, not committed and not live): items marked **(RL)** below are written and
+> **Record lifecycle** (live since 2026-12-23): items marked **(RL)** below are written and
 > pass the automatic tests. Status: [tracker](../../04-tracking/CRM_LIFECYCLE_TRACKER.md). Why:
 > [ADR-004](../../06-decisions/ADR-004-record-lifecycle.md). Common rules are under [Record lifecycle rules](#record-lifecycle-rules).
 
@@ -114,7 +114,7 @@ be in any of the first 20 rows, or missing.
 - `PATCH /api/v1/policies/:id/status` **(RL)**: `{ status: active | cancelled | lapsed, reason }`. `superseded` is written elsewhere and never overwritten automatically.
 - `POST /api/v1/documents/upload`: Reads a policy PDF and saves the policy at once. The panel now uses `read` and `save` below.
 - `GET /api/v1/documents/:id/extractions`: Fetch OCR extraction candidate fields and confidence scores.
-- `POST /api/v1/documents/:id/verify`: Save corrected details. The name is old: nothing waits for verification.
+- `POST /api/v1/documents/:id/corrections`: Save corrected details. The old name, `/verify`, still answers. Nothing waits for verification.
 
 **Upload in two steps (RL).** PDF only, up to 15 MB. An upload is a policy as soon as it is saved.
 
@@ -160,7 +160,7 @@ These tickets are not the client portal's requests (`client.support_tickets`), w
 ### Record lifecycle rules
 
 - **Who:** people edit and archive their own work and their team's. `customers.viewAll` is read only. Only `SUPER_ADMIN` and
-  `ADMIN` delete leads, contacts and claim documents. Rules: [combined build](TEAM_ACCESS_AND_SCHEDULE.md#changes-in-the-combined-build-not-live-yet).
+  `ADMIN` delete leads, contacts and claim documents. Rules: [combined build](TEAM_ACCESS_AND_SCHEDULE.md#changes-in-the-combined-build-live-since-2026-12-23).
 - **What the screen may offer:** `shared` (you see only your own records on this customer), `canEdit`, `canArchive`. The server
   checks again on every change.
 - **A colleague's customer** is refused everywhere with one neutral message, without a name or id: "This customer already belongs
@@ -221,8 +221,8 @@ Response:
 ## Quotation desk API (`/api/v1/quotations`, 2026-12-23)
 
 Source: `Qura-crm-server/src/routes/quotations.ts` (mounted in `src/index.ts`), helpers in `src/services/quoteDesk.ts`,
-`src/services/quoteExtractor.ts`. Committed and pushed on branch `feat/quotation-desk` (commit `77a5749`), **not merged or
-deployed**. API smoke test 54/54 against a fresh throwaway Postgres with the production role layout (re-run 2026-12-23 on the
+`src/services/quoteExtractor.ts`. Committed and pushed on branch `feat/quotation-desk` (commit `77a5749`), **merged into `main`
+2026-12-23 (`d199814`) and deployed to UAT; production not yet**. API smoke test 54/54 against a fresh throwaway Postgres with the production role layout (re-run 2026-12-23 on the
 committed code). Tables: [CRM_DATABASE_SCHEMA → Quotation desk tables](CRM_DATABASE_SCHEMA.md#quotation-desk-tables-2026-12-23).
 
 Errors use the envelope actually produced by `src/lib/http.ts`: `{ "success": false, "error": { "code", "message", "details" } }`
@@ -290,7 +290,7 @@ unknown insurer code), `404` (customer, lead, saved policy), and:
 
 `409 DUPLICATE_REQUEST` is returned when a request that is not closed, raised in the last 45 days, has the same registration
 number (≥ 6 chars, not `NEW`), the same saved policy, or the same previous policy number. Send `confirmDuplicate: true` to raise anyway.
-**Combined build (not live):**
+**Added with the record lifecycle work (live since 2026-12-23):**
 
 - `GET /`: filters such as `raisedBy` only narrow what the person may see. Closed requests leave the raiser's list when the customer
   has moved to a colleague. The desk keeps what it worked on.
@@ -335,6 +335,6 @@ already has a quotation open for this vehicle or policy. Ask your manager."
 | `POST/PATCH /api/v1/users` | Accept and return `branch` |
 | `POST /api/v1/documents/upload` | **No verify step.** The policy is created at once from what was read (or linked to an existing policy with the same number), `verified_at` set; response adds `policy`. Lead moves to `POLICY_RECEIVED`. The `%PDF` marker may be anywhere in the first 1 KB |
 | `GET /api/v1/documents/pending` | Now means "recent policy uploads, last 30 days" (max 30), a shortcut to reopen and correct one; nothing waits on it. `?source=CLIENT_PORTAL` = portal uploads only |
-| `POST /api/v1/documents/:id/verify` | Kept for compatibility but now means **save details**: creates the policy for an old upload without one, otherwise updates it (no `409 ALREADY_VERIFIED`). Audit `DETAILS_SAVED`, activity `POLICY_UPDATED` |
+| `POST /api/v1/documents/:id/corrections` (old name: `/verify`) | Kept for compatibility but now means **save details**: creates the policy for an old upload without one, otherwise updates it (no `409 ALREADY_VERIFIED`). Audit `DETAILS_SAVED`, activity `POLICY_UPDATED` |
 | `GET /api/v1/portal/summary` | `pendingReviews` now counts policies clients uploaded on the portal in the last 7 days (awareness only), not unverified documents |
 | `GET /api/v1/tasks/…` | Tasks with `related_type = 'quote_request'` are enriched with the request's customer name and phone |

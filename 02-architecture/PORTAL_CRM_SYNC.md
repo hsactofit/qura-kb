@@ -9,8 +9,8 @@ Verified end to end with `infra/tests/e2e_policy_flow.py` (26 checks) locally an
 |---|---|---|---|
 | Client signs up (open sign-up, optional mobile) | `client.users` | Linked to an existing CRM customer with the same email/mobile, else new account + contact + lead (`source CLIENT_PORTAL`, auto-assigned to the agent with the fewest open leads) + "welcome call" task | CRM sync |
 | Client uploads a policy (AI reads it) | `client.policies` + file in `client_storage` | Policy (`source CLIENT_PORTAL`) + document (`client:` key, same file) + extraction; **on file at once, no verify task** (since 2026-12-23, `clientSync.ts` `importPolicy`); open leads move to POLICY_RECEIVED | CRM sync |
-| Client uploads the renewed policy, **same policy number** (combined build, not live) | Same `client.policies` row, old term in `details.previous_terms` | The same CRM policy takes the new term and document. Old term in `details.previousTerms`, `verified_at` cleared, open renewal task closed, activity `PORTAL_POLICY_RENEWED` | CRM sync |
-| Staff correct its details (optional; old `/dashboard/verify` now redirects to the upload page) | `crm.policies.verified_at` (set by `POST /documents/:id/verify`, now "save details") | Portal policy takes the saved values and summary and shows as **advisor_verified** | Portal sync |
+| Client uploads the renewed policy, **same policy number** | Same `client.policies` row, old term in `details.previous_terms` | The same CRM policy takes the new term and document. Old term in `details.previousTerms`, `verified_at` cleared, open renewal task closed, activity `PORTAL_POLICY_RENEWED` | CRM sync |
+| Staff correct its details (optional; old `/dashboard/verify` now redirects to the upload page) | `crm.policies.verified_at` (set by `POST /documents/:id/corrections`) | Portal policy takes the saved values and summary and shows as **advisor_verified** | Portal sync |
 | Advisor shares insurer quotes with the client | `crm.quote_requests.shared_at` set | Portal "My Quotes" shows the request and each insurer quote | read live |
 | Client picks a quote on the portal | `client.quote_choices` | Request event `CUSTOMER_CHOSE`, customer INTERESTED, pick becomes recommended, "collect payment" task for the raiser | CRM sync |
 | Advisor uploads/adds a policy for a portal client | `crm.policies` on a linked account | Portal policy `policy_source=advisor`; downloadable (bytes fetched from the CRM internal endpoint); notification | Portal sync |
@@ -28,11 +28,11 @@ The CRM takes up a renewal while its own end date is no more than 30 days after 
 block it. A replaced policy (`superseded`) is left alone. A cancelled or lapsed one gets the new dates but keeps its status. Known
 gaps: CRM-L-96 and CRM-L-97.
 
-**Claim status Withdrawn** (combined build, not live): the portal shows the claim as closed. The label says Rejected, with the note
+**Claim status Withdrawn**: the portal shows the claim as closed. The label says Rejected, with the note
 "Claim withdrawn". The portal that is live today would show "in review", so deploy the portal server first (CRM-L-49 in the
 [tracker](../04-tracking/CRM_LIFECYCLE_TRACKER.md)).
 
-**Wrong document** (combined build, not live): when staff take a portal upload out of use, the client is not told. Staff contact them.
+**Wrong document**: when staff take a portal upload out of use, the client is not told. Staff contact them.
 
 Sync interval: 10 s each way (`QURA_CRM_SYNC_INTERVAL_SECONDS`, `CLIENT_SYNC_INTERVAL_SECONDS`).
 Managers can force a CRM pass from the Portal Inbox ("Sync now").
@@ -73,8 +73,8 @@ falls back to text rules; staff can correct any field later (there is no verific
 See also: [QUOTATION_DESK](crm/QUOTATION_DESK.md) (the CRM side of this flow).
 
 Committed and pushed on branch `feat/quotation-desk` in all four repos (`Qura-crm-server` `77a5749`,
-`Qura-crrm-panel` `9c41efb`, `qura-client-server` `62bf037`, `Qura-client-panel` `7c7086f`); **not merged into
-`main` and not deployed**. Portal migration: `0008_quote_choices`.
+`Qura-crrm-panel` `9c41efb`, `qura-client-server` `62bf037`, `Qura-client-panel` `7c7086f`); merged into
+`main` and live since 2026-12-23. Portal migration: `0008_quote_choices`.
 Verified 2026-12-23 (re-run on the committed code): portal → CRM end to end 18/18 against a DB with the production role layout
 (`qura_client` / `qura_crm` read-only across schemas). Level L2 for the run; no production run yet.
 

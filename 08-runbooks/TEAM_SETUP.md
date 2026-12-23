@@ -2,8 +2,7 @@
 
 For administrators. No technical knowledge needed.
 
-> **Live since 23 December 2026.** Current status: [tracker](../04-tracking/CALLING_AND_TEAM_TRACKER.md). Lines marked
-> *next version* are built but not live yet. How it all works:
+> **Live since 23 December 2026.** Current status: [tracker](../04-tracking/CALLING_AND_TEAM_TRACKER.md). How it all works:
 > [Team, access, tasks and schedule](../02-architecture/crm/TEAM_ACCESS_AND_SCHEDULE.md).
 
 Follow the steps in this order. Do steps 1 to 3 **before** agents start using the new version, because what they see
@@ -29,7 +28,7 @@ If nobody is set, notices about that person go to all managers.
 
 The starting choices are in the
 [permissions table](../02-architecture/crm/TEAM_ACCESS_AND_SCHEDULE.md#roles-data-scope-and-permissions).
-Administrators always see everything. A back office role comes with the quotation desk (*next version*).
+Administrators always see everything. A back office role comes with the quotation desk.
 
 **The main decision:** agents now see only their own customers. If your agents share customers, there are two separate
 choices: let the Agent role **see** every customer, and let it **change** customers it does not own.
