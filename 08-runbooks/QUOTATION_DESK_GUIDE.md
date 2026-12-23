@@ -38,7 +38,7 @@ to scroll through WhatsApp to find out what happened.
 4. **Vehicle and policy details.** Check them. If there is no expiry date (lapsed policy or new vehicle),
    tick **Breaking case / new vehicle**.
 5. **Claim last year.** Choose Yes or No. If Yes, write the claim details or attach the claim paper.
-6. **Add-ons.** You see a table of add-ons with a one-line meaning for each.
+6. **Add-ons.** You see a table of add-ons with a one-line meaning for each. Each kind of insurance has its own list.
    - **Had last year** is ticked from last year's policy.
    - Tick **Wants this year** for what the customer wants now.
    - "dropping" means they had it but do not want it now. "new" means they did not have it before.
@@ -107,9 +107,9 @@ The menu shows a number badge when something waits for you.
    fast each insurer replies.
 3. **Missing something?** In the conversation box, tick **Ask for missing details (pauses clock)**, write what
    is missing (for example "RC copy") and send. The request goes on hold until the employee replies.
-4. **Add each quote** as it arrives. Upload the insurer's PDF. The CRM reads the premium, IDV, NCB and
-   add-ons (and add-on prices when shown). Check them and fix anything wrong. Add **Quote valid until** if
-   the insurer gave a date. If an insurer will not quote, mark it **declined**.
+4. **Add each quote** as it arrives. Press **Add quote** and choose the insurer's PDF or a picture of it. In a few
+   seconds the form fills in: insurer, premium, IDV, NCB, valid-until date, add-ons and their prices. Compare them with the
+   document before you save, above all the add-ons, and fix anything wrong. If you see a "please check" warning, check the premium too. If an insurer will not quote, mark it **declined**.
 5. **Check the quotes table.**
    - "✓ All N wanted add-ons" or "Missing N: …" (for example "Missing 1: Key Cover") for each insurer.
    - **Lowest** = cheapest. **Best with all add-ons** = cheapest that gives everything the customer wants.
@@ -150,7 +150,7 @@ Open a request and choose another back-office person. Their task moves with it.
    - **Office hours and working days** (default 10:00 to 19:00, Monday to Saturday). The due time counts only
      office hours. (The turnaround figures in reports still count clock hours.)
    - **Default insurers**, **branches**, and **commission rates** (% of premium per insurer; blank = not counted).
-3. Ask the tech team to set the OpenAI key so quote PDFs are read fully. Without it, only premium and IDV are read.
+3. Quotes are read by AI (Claude, with OpenAI as backup). If the tech team has set neither key, only premium and IDV are read.
 
 ---
 

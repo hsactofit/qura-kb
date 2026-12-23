@@ -77,7 +77,7 @@ SUPER_ADMIN, ADMIN and MANAGER, matching the server. No automated tests in this 
 **New screens** (`src/app/dashboard/quotations/`)
 - `page.tsx`: master tracker (all requests, turnaround columns, filters, CSV export).
 - `new/page.tsx`: requisition form. Step 2 can "Use this policy" (a policy already on file) instead of an
-  upload. Motor add-on table: "Had last year" vs "Wants this year", with a one-line explanation of each
+  upload. Add-on table (motor; other categories have their own lists since 2026-12-24): "Had last year" vs "Wants this year", with a one-line explanation of each
   add-on. Warns about a duplicate open request and allows "raise anyway". Opens prefilled from
   `?policyId=&accountId=`.
 - `[id]/page.tsx`: request detail: conversation thread, copy for WhatsApp / open WhatsApp, insurers asked,
@@ -103,6 +103,15 @@ accounts, documents/upload, leads/[id], policies, portal, `PolicyDetailModal.tsx
 
 **Known**: pre-existing lint errors (`react-hooks/set-state-in-effect`), see CRM-123 in
 [ISSUE_REGISTER](../04-tracking/ISSUE_REGISTER.md).
+
+## Forms as pages (live since 2026-12-24)
+
+- The big popups are now pages with their own address (panel `6e2227c`, merged as `b1ee380`; shared frame `src/components/Screen.tsx`):
+  add, edit and view for customers, contacts, policies, leads (also import and merge), claims, service requests, complaints, tasks and
+  users, and the call review. On a quotation: ask insurers, add or edit a quote, send the comparison.
+- Old links that opened a popup lead to the new page.
+- "Add quote" fills in from the PDF or picture. Every insurance category has its own add-on list.
+- The Opportunities & Quotes screen is gone. `/dashboard/opportunities` opens Quotations.
 
 ## Record lifecycle, import, upload and access (live since 2026-12-23)
 

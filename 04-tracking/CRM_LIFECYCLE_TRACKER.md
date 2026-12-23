@@ -20,14 +20,16 @@ running it. Status words are in [STATUS_RULES](../00-overview/STATUS_RULES.md).
 | `Qura-client-panel` | `e394067` | Vercel |
 
 **2026-12-24:** CRM-L-99 to CRM-L-104 are live: CRM server `8ea8d9c` and portal server `87dc5c1` on hs-minim1, CRM panel `071af6c`
-on Vercel. They are not on the pseb server.
+on Vercel. CRM-L-105 to 108 are live too: CRM server `b331399` and portal server `766ed27` on hs-minim1, CRM panel `b1ee380`.
+The pseb test site has both server versions; pseb production does not.
 
 **To do next (as of 2026-12-24):**
 
 | What | Who | Note |
 |---|---|---|
 | Enter the empanelled companies for each category | Atharva has the list; an administrator enters it | Settings → Quotation desk. Until then every category offers all companies. A company that is not among the 28 known insurers must first be added in the code |
-| Put the latest `main` of both servers on the pseb server | DevOps team | hs-minim1 stays the live setup until then |
+| Release the latest `main` of both servers to pseb production | DevOps team | Check there first: the AI keys (`ANTHROPIC_API_KEY` for the CRM, `QURA_ANTHROPIC_API_KEY` for the portal, and the OpenAI ones) and the slow image download. hs-minim1 stays the live setup until then |
+| Try "Add quote" with a real quote from an insurer not tried yet, and compare the add-ons | Back office | Only four real quotes were tested |
 | Try the new features on the live site | The team | So far tested on made-up data only. Most useful: import a real Excel with agent names |
 | Decide whether old opportunities should be cleared | Owner | They are still saved, but no screen shows them since the Opportunities & Quotes screen was removed. `POST /opportunities/delete` still works |
 
@@ -48,7 +50,7 @@ on Vercel. They are not on the pseb server.
 
 **Not done yet:**
 
-- The real AI model has never been tried with this build, for matching columns or for reading policies (X-7).
+- The real AI model has never been tried for matching Excel columns (X-7). Reading quotes and policies was tried on 2026-12-24.
 - No person has signed off the live screens yet, so rows are at level L1.
 - Python lint (`ruff`) of the portal server did not run on the last build. It was clean before the last text change.
 
@@ -179,9 +181,13 @@ row below.
 | CRM-L-102 | Import | Rows did not always go to the agent named in the sheet | Few column names were known, only first names matched, and only when leads were shared automatically | More column names, and matching on full name, unique first name, initials or email. The check step shows who gets each row and which names match nobody | Completed (L1) |
 | CRM-L-103 | Quotations | A quotation could only be cancelled, not removed | There was no delete | Admins delete one or several and restore them from "Deleted". Hidden from the lists, dashboard, badge, reminders and the client's My Quotes. Open tasks close, and come back on restore. A policy already issued stays | Completed (L1) |
 | CRM-L-104 | Menu | The sidebar was long | Every section was always open | Each section folds. The browser remembers it. A folded section shows its waiting count and the page you are on | Completed (L1) |
+| CRM-L-105 | Quotations | The desk typed every figure of an insurer's quote | The file was only read after saving, and only if no premium was typed | "Add quote" fills in from the PDF or picture before saving | Completed (L1) |
+| CRM-L-106 | Quotations | Only motor had an add-on list | The list was made for motor | Health, life, property, travel, personal accident and commercial have their own lists | Completed (L1) |
+| CRM-L-107 | Whole CRM | Big forms opened in cramped popups | They were built as popups | They are pages with their own address; old links still work | Completed (L1) |
+| CRM-L-108 | Quotations, Policies, Client portal | Add-ons and policy details were often read wrongly | An older OpenAI model, reading mostly the text | Claude Haiku reads the page as well as the text, OpenAI is the backup. [Results](../02-architecture/PORTAL_CRM_SYNC.md#ai-policy-reading) | Completed (L1); few real documents tried |
 | **Still open** | | | | | |
 | CRM-L-95 | Policies | Finding a customer by vehicle number reads whole tables, so it gets slower as they grow | The number is inside the JSON details, without an index | Store the registration number in its own indexed column (from the review, not fixed) | Open |
 | CRM-L-96 | Client portal | After a client uploads a renewal, an open renewal deal stays at its first stage (`QUALIFICATION`) | The sync closes the renewal task but not the deal | To be decided. Until then, close the deal by hand | Open |
 | CRM-L-97 | Client portal | Two renewals of one policy between two syncs leave only the latest in the CRM history | The CRM keeps the term it had, not the one in between | To be decided. The portal keeps every term | Open |
 
-Never reuse a number. New issues start at CRM-L-105.
+Never reuse a number. New issues start at CRM-L-109.

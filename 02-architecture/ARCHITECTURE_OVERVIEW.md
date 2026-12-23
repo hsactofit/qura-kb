@@ -37,8 +37,8 @@ has its own configuration, database and secrets.
           async SQLA  │           │  multipart uploads → private filesystem
                       ▼           ▼          storage (avatar / kyc / policy docs)
           ┌───────────────┐   ┌──────────────────────┐
-          │ PostgreSQL     │   │ OpenAI-compatible LLM │  (policy field extraction;
-          │ (qura_* DB)    │   │ Chat Completions      │   optional, off when no key)
+          │ PostgreSQL     │   │ Claude, OpenAI backup│  (policy field extraction;
+          │ (qura_* DB)    │   │ (AI services)        │   optional, off when no key)
           │ Alembic schema │   └──────────────────────┘
           └───────────────┘
 
@@ -87,8 +87,8 @@ portal yet; see `01-apps/QURA_KB.md` and `ROADMAP.md`.
   cookie and CSRF names). Any backend contract change ripples to the SPA.
 - End-to-end delivery depends on a live `qura_*` PostgreSQL database and applied
   Alembic migrations — not yet exercised.
-- Policy AI extraction depends on an OpenAI-compatible endpoint + API key; absent
-  the key the feature degrades honestly (manual entry), it does not fabricate.
+- Policy AI extraction uses Claude Haiku, with an OpenAI-compatible endpoint as backup; with neither key
+  the feature degrades honestly (manual entry), it does not fabricate.
 - `qura-kb` service work depends on decisions still owed by the senior (scope,
   stack, and whether/how it integrates with the portal).
 

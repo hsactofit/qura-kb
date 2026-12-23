@@ -71,9 +71,9 @@ live PostgreSQL.
   API tests**; the underlying storage/sniffing primitives are unit-tested.
 - **RM assignment lookup** (`app/modules/rm/`) — derives the RM from the client's
   most recent support ticket with an assigned RM; **no RM test file**.
-- **Real AI extraction path** (OpenAI-compatible call in
-  `app/modules/policies/extraction.py`) — not exercised by tests (extraction is
-  unconfigured in the suite); only the unavailable/degraded branch is tested.
+- **Real AI extraction path** (`app/modules/policies/extraction.py`): Claude Haiku first, OpenAI as backup
+  ([details](../02-architecture/PORTAL_CRM_SYNC.md#ai-policy-reading)). `tests/test_policy_reader.py` uses a stand-in for
+  Claude. On 2026-12-24 the live server read one made-up policy picture correctly; no real client upload has been checked.
 - **Live PostgreSQL** — no `alembic upgrade head` against a real DB evidenced;
   real constraint/JSONB/UUID behaviour unverified. Migration *structure* is
   checked offline (`test_migration.py`, `test_env_alembic.py`).
@@ -113,7 +113,7 @@ live PostgreSQL.
 
 - Run migrations against a live `qura_*` PostgreSQL and verify schema/constraints (L2).
 - Add API tests for avatar + KYC endpoints and for RM lookup.
-- Exercise the real extraction path against a configured LLM (test/sandbox).
+- Check the AI reading on real client uploads.
 - Implement claim submission + document upload pipeline.
 - Implement transaction invoice generation.
 - Add admin invite creation and email delivery.
@@ -130,7 +130,7 @@ live PostgreSQL.
 `QURA_CORS_ALLOW_ORIGINS`, `QURA_CORS_ALLOW_CREDENTIALS`, `QURA_LOG_LEVEL`,
 `QURA_LOG_JSON`, `QURA_STORAGE_DIR`, `QURA_UPLOAD_MAX_BYTES`,
 `QURA_OPENAI_API_KEY`, `QURA_OPENAI_API_BASE`, `QURA_OPENAI_MODEL_NAME`,
-`QURA_OPENAI_TIMEOUT_SECONDS`.
+`QURA_OPENAI_TIMEOUT_SECONDS`, `QURA_ANTHROPIC_API_KEY`, `QURA_ANTHROPIC_MODEL_NAME`.
 (`QURA_DATABASE_URL` is documented in the README; the DSN itself is a secret and
 is not reproduced here.)
 

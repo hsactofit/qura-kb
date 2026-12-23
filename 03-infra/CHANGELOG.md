@@ -4,6 +4,11 @@ Newest first. One line per change: date — server/scope — what — who.
 
 ## 2026-12-24
 
+- hs-minim1 — crm-server `b331399` and client-server `766ed27` live and healthy: quotes and policies are read with Claude Haiku, OpenAI as
+  the backup. `QURA_ANTHROPIC_API_KEY` added to the portal's settings by Himanshu. No database change. — Claude Code for Himanshu
+- pseb `algoclient2` UAT — the same two versions, live. The image download from GHCR timed out (TLS handshake) and needed one retry for
+  the portal and two for the CRM. **DevOps should check that connection before the production release.** The AI keys there were not checked.
+  Production not changed. — Claude Code for Himanshu
 - hs-minim1 — crm-server `8ea8d9c` and client-server `87dc5c1`: admins delete and restore quotations, and the portal leaves deleted ones
   out. Adds one empty column. The CRM panel on Vercel also has folding menu sections. — Claude Code for Himanshu
 - hs-minim1 crm-server — `bb901e9` live and healthy: delete and restore for opportunities and client requests, lead sources in

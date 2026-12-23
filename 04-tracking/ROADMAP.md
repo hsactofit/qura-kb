@@ -90,7 +90,7 @@ order. Target dates are **TBD**.
 | 4 | Deploy the CRM server and run `npm run db:push` (Prisma `db push`; there is no migrations folder) | Done on UAT (2026-12-23); production done 2026-12-23 | INFRA-9 |
 | 5 | One-off: run `scripts/close-verify-tasks.ts` in `Qura-crm-server` to close the old "Verify policy" tasks | Open | CRM-108 |
 | 6 | In the CRM, open Admin → Quotation desk and set: assignees, TAT hours, office hours and work days, default insurers, branches, commission rates. Give back-office staff the `BACK_OFFICE` role and set each user's branch | Optional since `251267d`: with no setup, requests go to Back Office, else a manager, else an admin. Still Open: give real staff the `BACK_OFFICE` role | CRM-107, CRM-112, CRM-115 |
-| 7 | Set the OpenAI key env var (`OPENAI_API_KEY` or `OPENAI_KEY`, optional `OPENAI_MODEL`) on the CRM server for better quote PDF reading | Open | CRM-121, INFRA-18 |
+| 7 | Set the AI keys on the CRM server for quote reading (`ANTHROPIC_API_KEY`, and `OPENAI_API_KEY` as backup) | Done on hs-minim1 (2026-12-24); Open on pseb | CRM-121, INFRA-18 |
 | 8 | Try it with real insurer quote PDFs and a real back-office person, then get the owner's sign-off (`L2` → `L3`) | Open | — |
 | 9 | Send WhatsApp messages automatically through the WhatsApp Business API (today: copy text or `wa.me` links) | Declined for now by the owner (SUG-013) | CRM-120 |
 | 10 | Online payment links through a payment gateway | Blocked (needs the owner's provider account) | X-5 |

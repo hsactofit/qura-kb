@@ -34,6 +34,8 @@ No CORS is needed because the browser only talks to the panel's own origin.
 - Smartflo calling is inactive until `SMARTFLO_API_TOKEN` is set. See "Turning on calling" below.
   The API token expires around 21 March 2027. Webhooks may send the secret as `?secret=…` or as the header.
 
+- `ANTHROPIC_API_KEY` reads quotes and policies as well as reviewing calls. `OPENAI_API_KEY` is the backup reader.
+
 ## Turning on calling
 
 1. On your own Mac, run `infra/scripts/set-keys.sh` in Terminal. It asks for the Smartflo, ElevenLabs and Claude keys,

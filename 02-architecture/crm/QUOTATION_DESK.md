@@ -111,13 +111,12 @@ Sections:
 3. **Vehicle & policy details** (motor) or policy details (other). Expiry date is required unless
    "Breaking case / new vehicle" (`breakIn`) is ticked.
 4. **Claim last year** (required yes/no). If yes, claim details or an attachment are required.
-5. **Add-ons** (motor). A table of the 12 standard add-ons, each with a one-line plain explanation
+5. **Add-ons** (every category; lists in [section 7](#7-add-on-names-and-matching)). For motor, a table of the 12 standard add-ons, each with a one-line plain explanation
    (`COVER_HELP`, `src/lib/quotations.ts`), and two ticks: **Had last year** (prefilled from the policy) and
    **Wants this year**. Rows show **dropping** (had, not wanted) and **new** (wanted, not had). A summary line
    lists "Dropping from last year" and "New this year"; buttons "Same as last year", "Clear this year" and an
    "Other add-on" free-text box. Stored as `previousCoverages` (comma text) and `requiredCoverages` (array),
-   both in canonical names. For non-motor requests the section is headed "What the customer wants" and shows no
-   add-on table (remarks carry the need).
+   both in canonical names.
 6. **Remarks** and **Get quotes from** (insurer chips; defaults from settings; the desk can add more later).
 
 Rules on submit:
@@ -136,7 +135,7 @@ Page: `src/app/dashboard/quotations/[id]/page.tsx`.
 | Start ("Start working") | `POST /:id/start` | `NEW → IN_PROGRESS`, `startedAt` (pickup time). Only from `NEW`. |
 | Forward to insurers | "Copy for WhatsApp" / "Send on WhatsApp" (opens `https://wa.me/?text=…`), then "Mark forwarded to insurers" (shown as "Insurers asked" once any insurer is ticked): `PUT /:id/insurers {insurerIds}` | Creates one `QuoteOffer` per new insurer; its `requestedAt` is the "asked" time. Unticking removes an insurer that has not quoted. Event `FORWARDED`. Also starts a `NEW` request. |
 | Ask for missing info | `POST /:id/messages {kind: INFO_NEEDED, body}` | Only from `NEW`/`IN_PROGRESS`. Status `INFO_NEEDED`, `onHoldSince` set; employee gets a follow-up task. |
-| Add an insurer quote | `POST /:id/offers` (multipart: `insurerId`, optional figures, `file`) | A PDF with no typed premium is **read automatically** (section 6). Offer becomes `RECEIVED` (or `DECLINED`), `receivedAt` set once. Event `QUOTE_RECEIVED`. |
+| Add an insurer quote | `POST /:id/offers` (multipart: `insurerId`, optional figures, `file`) | The form fills in from the PDF or picture (`POST /:id/read-quote`). A file saved with no typed premium is **read automatically** (section 6). Offer becomes `RECEIVED` (or `DECLINED`), `receivedAt` set once. Event `QUOTE_RECEIVED`. |
 | Edit / delete a quote | `PATCH` / `DELETE /:id/offers/:offerId` | Fix figures, add-ons, add-on prices, `validUntil`, notes, declined flag. |
 | Send comparison | `POST /:id/complete` (optional `recommendedOfferId`, `delayReason`, `note`, own `comparison` file) | Needs at least one quote with a premium, or an uploaded sheet. If past `dueAt` a **delay reason is required**. Status `READY`, `completedAt`; desk task closed; employee gets "Share quotation with customer". |
 | Reassign | `POST /:id/reassign {assigneeId}` (desk or manager) | Moves the open desk task. Event `REASSIGNED`. |
@@ -150,18 +149,28 @@ when it is not also the cheapest), and a validity hint ("Valid Nd more", "Valid 
 
 ## 6. Reading insurer quote PDFs
 
-`readQuotePdf` (`src/services/quoteExtractor.ts`). Never throws.
+`readQuote` (`src/services/quoteExtractor.ts`). Never throws. Reads a PDF or a picture (since 2026-12-24).
 
-- With an OpenAI key (env var `OPENAI_KEY` or `OPENAI_API_KEY`; model `OPENAI_MODEL`, default `gpt-4.1-mini`):
-  sends the PDF text (or up to 4 rendered page images for scanned PDFs) with a strict JSON schema and returns
-  insurer, total premium (GST included), IDV, NCB %, quote number, and each included add-on with its price.
-- Without a key, or if the AI call fails: plain text rules read **total premium and IDV only** (IDV must be
+- **Filling the form.** When the desk picks a file in "Add quote", `POST /:id/read-quote` reads it and the form fills in. Nothing
+  is saved until the desk saves the quote.
+- **Who reads.** Claude Haiku 5.5 first, OpenAI `gpt-5.4-mini` if Claude is not set up or fails. Keys, models and test results:
+  [AI policy reading](../PORTAL_CRM_SYNC.md#ai-policy-reading).
+- **What is read.** Insurer, total premium (GST included), IDV, NCB %, quote number, valid-until date, and each included add-on
+  with its price where shown. The page pictures are sent with the text, so ticks and columns count.
+- **Checks.** Where the file has text (not a scan or picture), a figure is kept only if it is printed there. Add-on prices are
+  dropped if together they exceed the premium. If the premium, the insurer or all add-ons are missing, the quote is read a second time.
+- **Without any key, or if both services fail:** plain text rules read **total premium and IDV only** (IDV must be
   10,000 or more; premium 100 or more) and return a warning: "Figures read with basic text rules; please check them."
-  (no key) or "The quote could not be read automatically; please check the figures." (AI call failed).
+  (no key) or "The quote could not be read automatically; please check the figures." (reading failed). A picture cannot be read
+  without a key.
 - If no premium is found the desk sees "Premium not found in the PDF; please type it."
 - Typed figures always win over read ones.
 
 ## 7. Add-on names and matching
+
+**Other categories (since 2026-12-24).** Health, life, property, travel, personal accident and commercial have their own lists
+(`COVERS_BY_CATEGORY`, `src/services/quoteExtractor.ts`), 8 to 12 add-ons each, with their own name patterns. The rest of this
+section is about motor.
 
 Twelve standard covers (`COVER_OPTIONS`), in comparison-sheet order:
 Zero Depreciation, Consumables, Engine Protector, Electric Surge Secure, Loss of Personal Belongings,
@@ -373,7 +382,7 @@ Admin → Quotation desk, `src/app/dashboard/admin/page.tsx`). Admins only.
 | `empanelled` | {} | category → known insurer codes. With a list, only those companies can be asked; empty = all. The usual companies are ticked if the list has them, else the whole list |
 | `commissionPct` | {} | insurer code → 0 to 50 %, blank = not tracked |
 
-Env vars used: `OPENAI_KEY` / `OPENAI_API_KEY`, `OPENAI_MODEL`, `RENEWAL_REMINDER_INTERVAL_MINUTES`,
+Env vars used: `ANTHROPIC_API_KEY`, `CLAUDE_READER_MODEL`, `OPENAI_KEY` / `OPENAI_API_KEY`, `OPENAI_READER_MODEL`, `RENEWAL_REMINDER_INTERVAL_MINUTES`,
 `CLIENT_SYNC_INTERVAL_SECONDS`.
 
 ## 17. Limits and not built
@@ -414,7 +423,7 @@ open `DATA_VERIFICATION` tasks.
 3. Optional: `npx ts-node scripts/close-verify-tasks.ts` in `Qura-crm-server`.
 4. Admin → Quotation desk: assignees, TAT hours, office hours and days, default insurers, branches, commission rates.
    Give back-office staff the `BACK_OFFICE` role and a branch.
-5. Set the OpenAI key env var for better quote reading.
+5. Set `ANTHROPIC_API_KEY` for quote reading, and `OPENAI_API_KEY` as the backup.
 
 ## 19. File map
 

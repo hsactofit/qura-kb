@@ -83,8 +83,10 @@ CRM-100 to CRM-119, X-4.
 - `src/services/quoteDesk.ts`: request statuses (`QR_STATUSES`), customer statuses, delay reasons,
   `QR-0001` style numbers, least-busy desk assignee, events, desk and follow-up tasks, turnaround, and
   `workingDue` (due time counted in office hours only).
-- `src/services/quoteExtractor.ts`: reads insurer quote PDFs (premium, IDV, NCB, add-ons, add-on prices);
-  canonical add-on names (`canonicalCover`). Uses OpenAI when a key is set, else basic text rules.
+- `src/services/quoteExtractor.ts`: reads insurer quotes, PDF or picture (insurer, premium, IDV, NCB, valid-until, add-ons, add-on prices);
+  canonical add-on names (`canonicalCover`). Add-on lists per category
+  (`COVERS_BY_CATEGORY`). Reads through `documentReader.ts`: Claude Haiku, then OpenAI, else basic text rules
+  ([details](../02-architecture/PORTAL_CRM_SYNC.md#ai-policy-reading)).
 - `src/services/quoteReminders.ts`: **background job**. Started from `src/index.ts`; runs on the renewal
   reminder interval. The day before an insurer quote's "valid until" date, it opens a follow-up task for
   the employee and adds a `QUOTE_EXPIRING` note to the request. It checks for an existing reminder by offer id
@@ -115,9 +117,10 @@ existing policy (checked 2026-12-23).
 table does not exist yet) and imports each pick once: event `CUSTOMER_CHOSE`, customer status `INTERESTED`,
 the pick becomes the recommended quote, and a "collect payment" follow-up task is opened.
 
-**Env vars (names only)**: `OPENAI_API_KEY` or `OPENAI_KEY`, `OPENAI_MODEL` (quote PDF reading);
+**Env vars (names only)**: `ANTHROPIC_API_KEY`, `CLAUDE_READER_MODEL` (quote and policy reading);
+`OPENAI_API_KEY` or `OPENAI_KEY`, `OPENAI_READER_MODEL` (backup reader); `OPENAI_MODEL` (Excel column matching);
 `RENEWAL_REMINDER_INTERVAL_MINUTES` (also drives quote reminders); `CLIENT_SYNC_INTERVAL_SECONDS` (portal
-sync, incl. quote picks). No new env vars were added for this feature.
+sync, incl. quote picks). The two reader model settings are optional (added 2026-12-24).
 
 **Deploy**: `npm run db:push`, then set up Admin → Quotation desk. See
 [ROADMAP](../04-tracking/ROADMAP.md) M12.

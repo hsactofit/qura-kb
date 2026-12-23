@@ -62,11 +62,40 @@ Code: portal `app/modules/crm_sync/`, CRM `src/services/clientSync.ts`, `src/rou
 
 ## AI policy reading
 
-Both servers read PDFs with OpenAI (portal: `QURA_OPENAI_API_KEY`, CRM: `OPENAI_KEY` or `OPENAI_API_KEY`, see `Qura-crm-server/src/config.ts`) into the same
+Since 2026-12-24 both servers read policies with Claude's small model, Haiku 5.5, and use OpenAI only if Claude has no key or
+fails. The CRM reads insurer quotes the same way. Both servers read policies into the same
 shape: plan, insured/members, vehicle, key features (room rent, co-pay, deductible, NCB, add-ons),
 benefits, exclusions, waiting periods, claim support (helpline, email, steps) and a plain-language summary.
-Scanned PDFs are sent as files. Without a key the portal asks the client for the main fields and the CRM
+Without any key the portal asks the client for the main fields and the CRM
 falls back to text rules; staff can correct any field later (there is no verification step since 2026-12-23).
+
+| | CRM server | Portal server |
+|---|---|---|
+| Code | `src/services/documentReader.ts`, used by `quoteExtractor.ts` and `pdfExtractor.ts` | `app/modules/policies/extraction.py` |
+| Claude key | `ANTHROPIC_API_KEY` (the call reviews use it too) | `QURA_ANTHROPIC_API_KEY` |
+| Claude model (default `claude-haiku-5-5`) | `CLAUDE_READER_MODEL` | `QURA_ANTHROPIC_MODEL_NAME` |
+| Backup key | `OPENAI_KEY` or `OPENAI_API_KEY` | `QURA_OPENAI_API_KEY` |
+| Backup model | `OPENAI_READER_MODEL`, default `gpt-5.4-mini` | `QURA_OPENAI_MODEL_NAME`; set to `gpt-4.1` on hs-minim1 |
+
+- The two apps have separate settings: a key set for the CRM is not seen by the portal.
+- Excel column matching (`sheetMapper.ts`) still uses OpenAI with `OPENAI_MODEL` (default `gpt-4.1-mini`).
+- In the CRM, `extractorVersion` on a read policy says who read it, for example `claude:claude-haiku-5-5`.
+- If both services fail, the CRM uses basic text rules. These can pick a wrong premium, such as the amount before GST, so the
+  desk sees a "please check" warning.
+
+**How it was measured (2026-12-24).** The same few documents, read several times each: four real insurer quotes, one real policy
+and two made-up ones. Personal details were masked.
+
+| Reads | Before | `gpt-5.4-mini` | Claude Haiku 5.5 | Haiku cost per document (estimate) |
+|---|---|---|---|---|
+| Insurer quotes (CRM) | Add-ons often wrong (`gpt-4.1-mini`) | 32 of 32 | 40 of 40 | about 0.2 US cents |
+| Policies (CRM) | 0 of 9 (`gpt-4.1-mini`) | 15 of 15 | 15 of 15 | about 0.3 US cents |
+| Policies (portal) | 6 of 9 (`gpt-4.1`) | 9 of 9 | 9 of 9 | about 0.3 US cents |
+
+The portal score is for its instructions, run through the CRM server. After the release, the live CRM read a made-up quote and
+policy correctly, and the live portal a made-up policy picture. With a broken Claude key the CRM handed over to OpenAI, but
+OpenAI was overloaded for 6 of 11 documents, which then fell back to the text rules. An insurer layout not yet tried is the
+likeliest place for a mistake.
 
 ## Quotes shared with the client (2026-12-23)
 
