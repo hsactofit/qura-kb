@@ -79,7 +79,7 @@ were found in the repositories or provided by the senior. See
 ## Insurance Quotation Desk (M12, added 2026-12-23)
 
 Built and checked locally on 2026-12-23 (see [COMPLETION_LOG](COMPLETION_LOG.md)); committed and pushed the same day on
-branch `feat/quotation-desk` in all four repos, then merged into `main` on 2026-12-23 (CRM server `d199814`, CRM panel `87afaca`, portal server `6a1979f`, portal panel `c10095d`) and deployed to UAT; in production since 2026-12-23 (`prod-live`: portal server `6a1979f`, CRM server `ac22744`). Remaining steps, in
+branch `feat/quotation-desk` in all four repos, then merged into `main` on 2026-12-23 (CRM server `d199814`, CRM panel `87afaca`, portal server `6a1979f`, portal panel `c10095d`) and deployed to UAT; in production since 2026-12-23 (`prod-live`: portal server `6a1979f`, CRM server `ac22744`, then `251267d` with the assignment fallback). Full record: [QUOTATION_DESK_BUILD_RECORD](QUOTATION_DESK_BUILD_RECORD.md). Remaining steps, in
 order. Target dates are **TBD**.
 
 | Step | What to do | Status | Tracking |
@@ -89,7 +89,7 @@ order. Target dates are **TBD**.
 | 3 | Deploy the client server first and run `alembic upgrade head` (migration `0008_quote_choices` adds `client.quote_choices`) | Done on UAT (2026-12-23, deploy run applied it); production done 2026-12-23 | R-10 |
 | 4 | Deploy the CRM server and run `npm run db:push` (Prisma `db push`; there is no migrations folder) | Done on UAT (2026-12-23); production done 2026-12-23 | INFRA-9 |
 | 5 | One-off: run `scripts/close-verify-tasks.ts` in `Qura-crm-server` to close the old "Verify policy" tasks | Open | CRM-108 |
-| 6 | In the CRM, open Admin → Quotation desk and set: assignees, TAT hours, office hours and work days, default insurers, branches, commission rates. Give back-office staff the `BACK_OFFICE` role and set each user's branch | Open | CRM-107, CRM-112, CRM-115 |
+| 6 | In the CRM, open Admin → Quotation desk and set: assignees, TAT hours, office hours and work days, default insurers, branches, commission rates. Give back-office staff the `BACK_OFFICE` role and set each user's branch | Optional since `251267d`: with no setup, requests go to Back Office, else a manager, else an admin. Still Open: give real staff the `BACK_OFFICE` role | CRM-107, CRM-112, CRM-115 |
 | 7 | Set the OpenAI key env var (`OPENAI_API_KEY` or `OPENAI_KEY`, optional `OPENAI_MODEL`) on the CRM server for better quote PDF reading | Open | CRM-121, INFRA-18 |
 | 8 | Try it with real insurer quote PDFs and a real back-office person, then get the owner's sign-off (`L2` → `L3`) | Open | — |
 | 9 | Send WhatsApp messages automatically through the WhatsApp Business API (today: copy text or `wa.me` links) | Declined for now by the owner (SUG-013) | CRM-120 |
