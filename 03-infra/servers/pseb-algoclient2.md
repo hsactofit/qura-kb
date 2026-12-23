@@ -61,3 +61,4 @@ copy to `/tmp/qura-pseb.tgz`, extract to `/tmp/qura-pseb`, `SRC=/tmp/qura-pseb b
 - [ ] Move prod data from `hs-minim1`, then point panels and the website at the new hosts
 - [x] Root LV extended 48 → 97 GB usable, 2026-12-22 (DB dumps taken first, no downtime)
 - [ ] OS upgrade 20.04 → 22.04, after IT confirms a VM snapshot
+- [x] 2026-12-23: `prod-live` fast-forwarded to `main` (owner's go-ahead): `qura-client-server` `6a1979f` (quotation desk My Quotes, migration `0008_quote_choices`), `Qura-crm-server` `ac22744` (calling suite, team access, schedule, quotation desk). Both deploy runs: health OK, live tag set

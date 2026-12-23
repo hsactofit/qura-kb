@@ -68,11 +68,11 @@ independently verifiable from the repository** and no environment/run log was
 found. Confirm scope (which repo/build, demo vs live backend, live DB or fake)
 before treating it as accepted.
 
-## 2026-12-23 — Insurance Quotation Desk (merged into `main`, live on UAT; production NOT deployed)
+## 2026-12-23 — Insurance Quotation Desk (merged into `main`, live on UAT and in production)
 
 This entry records work that was **built and checked, but is not complete** under STATUS_RULES: it is committed
 and pushed on branch `feat/quotation-desk` in all four repos (`Qura-crm-server` `77a5749`, `Qura-crrm-panel`
-`9c41efb`, `qura-client-server` `62bf037`, `Qura-client-panel` `7c7086f`), and later the same day merged into `main` on 2026-12-23 (CRM server `d199814`, CRM panel `87afaca`, portal server `6a1979f`, portal panel `c10095d`) and deployed to UAT; production (`prod-live`) not deployed yet. The items are tracked as `In Progress` in
+`9c41efb`, `qura-client-server` `62bf037`, `Qura-client-panel` `7c7086f`), and later the same day merged into `main` on 2026-12-23 (CRM server `d199814`, CRM panel `87afaca`, portal server `6a1979f`, portal panel `c10095d`) and deployed to UAT; in production since 2026-12-23 (`prod-live`: portal server `6a1979f`, CRM server `ac22744`). The items are tracked as `In Progress` in
 [CRM_TASK_TRACKER](CRM_TASK_TRACKER.md) (CRM-100 to CRM-119, X-4). Move them to the completed table above
 only after the production deploy and the owner's sign-off.
 

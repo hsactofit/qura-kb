@@ -1,6 +1,6 @@
 # Quotation Desk (CRM module)
 
-Status: **Merged into `main` 2026-12-23 and live on UAT; production (`prod-live`) not deployed yet.** Code was built on branch `feat/quotation-desk` in all four
+Status: **Merged into `main` 2026-12-23 and live on UAT; in production since 2026-12-23 (`prod-live`: portal server `6a1979f`, CRM server `ac22744`).** Code was built on branch `feat/quotation-desk` in all four
 repos: `Qura-crm-server` (`77a5749`), `Qura-crrm-panel` (`9c41efb`), `qura-client-server` (`62bf037`) and
 `Qura-client-panel` (`7c7086f`) (2026-12-23). Verification: see [Verification](#verification). Why it is built this way:
 [ADR-003](../../06-decisions/ADR-003-quotation-desk.md). How to use it: [Quotation desk guide](../../08-runbooks/QUOTATION_DESK_GUIDE.md).
