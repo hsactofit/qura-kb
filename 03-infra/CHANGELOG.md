@@ -8,6 +8,9 @@ Newest first. One line per change: date — server/scope — what — who.
   upload) live and healthy. Database backed up first. CRM panel `8a8bfc3` and client panel `e394067` live on Vercel. — Claude Code for Himanshu
 - hs-minim1 — Colima VM memory raised from 3 GB to 5 GB (live since today; now also the default after a reboot),
   because a second, separate compose project runs on this machine. — Claude Code for Himanshu
+- hs-minim1 crm-server — `ac22744` live and healthy: unanswered calls no longer counted as answered (CRM-50). Before it,
+  `74d3860`: scoring from 10 seconds. — Claude Code for Himanshu
+- CRM panel (Vercel) — `806cd82` live: new calls screen and the eight webhook addresses. — Claude Code for Himanshu
 - hs-minim1 crm-server — `dbe4274` (calling suite, team, access, tasks, schedule) live and healthy. Database backed up first. — Claude Code for Himanshu
 - CRM panel (Vercel) — `a2113a4` live. The first build, `f826b57`, failed after 15 seconds; its log was not read. The likely
   cause is the build's Google Fonts download, which also failed in one of six local builds. The brand fonts are now in the

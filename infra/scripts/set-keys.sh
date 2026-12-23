@@ -12,13 +12,14 @@
 set -uo pipefail
 
 HOST="${QURA_SSH_HOST:-minim1}"
-KEYS="SMARTFLO_API_TOKEN SMARTFLO_WEBHOOK_SECRET SMARTFLO_CALLER_ID ELEVENLABS_API_KEY ANTHROPIC_API_KEY"
+KEYS="SMARTFLO_API_TOKEN SMARTFLO_WEBHOOK_SECRET SMARTFLO_CALLER_ID SMARTFLO_TEST_CALL_KEY ELEVENLABS_API_KEY ANTHROPIC_API_KEY"
 
 about() {
   case "$1" in
     SMARTFLO_API_TOKEN)      echo "Smartflo API token (calling)" ;;
     SMARTFLO_WEBHOOK_SECRET) echo "Smartflo webhook secret (type new to make one)" ;;
     SMARTFLO_CALLER_ID)      echo "Number customers see (only if the account has several)" ;;
+    SMARTFLO_TEST_CALL_KEY)  echo "Smartflo test call key (Click to Call Support API, pointing to a voicemail)" ;;
     ELEVENLABS_API_KEY)      echo "ElevenLabs key (turns recordings into text)" ;;
     ANTHROPIC_API_KEY)       echo "Claude API key (reviews the calls)" ;;
   esac

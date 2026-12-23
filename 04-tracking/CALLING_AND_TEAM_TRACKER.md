@@ -5,8 +5,9 @@ Every feature of the calling suite and of the team, access, tasks and schedule w
 Last verified: 2026-12-23, from the code, a run of all three server test scripts, and a click-through of the screens. Status words and levels (L0 to L3) are in
 [STATUS_RULES](../00-overview/STATUS_RULES.md).
 
-**Live since 2026-12-23**: server `dbe4274` on hs-minim1, panel `a2113a4` on Vercel. No real call has been made yet: no
-employee is linked to a Smartflo agent, and only two of the eight webhooks are saved.
+**Live since 2026-12-23**: now server `ac22744` on hs-minim1 and panel `806cd82` on Vercel. Real calls made from Smartflo
+arrive through two webhooks and the call records, and are transcribed and scored. No call has been placed from the CRM yet.
+One employee is linked to a Smartflo agent. Whether the other six webhooks are saved is not confirmed.
 
 | Part | Server | Panel | Docs |
 |---|---|---|---|
@@ -27,7 +28,7 @@ employee is linked to a Smartflo agent, and only two of the eight webhooks are s
 | ID | Feature | What it does | Server | Screen | Test | What is left |
 |---|---|---|---|---|---|---|
 | CRM-23 | Calling from the CRM | Click-to-call through Smartflo, hang up, transfer. Manual dialling without keys | L1 | L0 | Script | A real call |
-| CRM-24 | Call log | One log from webhooks and Smartflo's call records. Filters, and search inside transcripts | L1 | L0 | Script | Check real webhook contents |
+| CRM-24 | Call log | One log from webhooks and Smartflo's call records. Filters, and search inside transcripts | L1 | L0 | Script | Real contents checked for two of the eight webhooks |
 | CRM-25 | Incoming and missed calls | Pop-up with customer history, a call-back task for missed calls, save unknown callers as leads | L1 | L0 | Script | A real incoming call |
 | CRM-26 | Recordings | Copied from Smartflo, stored, played, or uploaded by hand | L1 | L0 | Script | Real recording address and size; a rule for how long to keep them |
 | CRM-27 | Transcripts | Speech to text with ElevenLabs, or OpenAI without separate speakers | L1 | L0 | Script | Real Hindi, Gujarati and English calls |
@@ -63,6 +64,8 @@ How each one works: [Team, access, tasks and schedule](../02-architecture/crm/TE
 | ID | Issue | Fix |
 |---|---|---|
 | CRM-46 | "Today" in My Day, its badge, leads and analytics used the server's clock | India time everywhere, server and screens (`dbe4274`, `f826b57`). The tests also pass with the server in UTC |
+| CRM-49 | The call list did not say why a call had no score, and rows were very tall | Every row shows a score or the reason, grouped by day, with a **Score it** button. Calls are scored from 10 seconds, not 20 (server `74d3860`, panel `806cd82`) |
+| CRM-50 | Customers who never picked up were counted as answered, because Smartflo sends `call_connected: 1` once the employee's side connects | `call_status` decides. Talk time from webhooks leaves out ringing. The call records correct earlier wrong rows (`ac22744`) |
 | CRM-48 | The team, access, tasks and schedule work had no automated tests | `scripts/e2e-team.ts` (`dbe4274`) |
 
 ### Test runs
@@ -75,6 +78,8 @@ How each one works: [Team, access, tasks and schedule](../02-architecture/crm/TE
 | `npm run test:telephony` | 63 | 0 |
 | `npm run test:e2e` | 92 | 1: "the exact PDF can be downloaded back from R2", because the local copy has no R2 storage |
 
+Later the same day, on `ac22744`: `test:telephony` 70 passed, `test:team` 182 passed, none failed. `test:e2e` was not run again.
+
 Upgrading a database from `def2f46` to the new tables worked without data loss: the same rows and values, 22 to 26 tables.
 That was a test database, not a copy of live data. The panel passes the type check and the production build.
 
@@ -84,11 +89,11 @@ The **back office** role is not a feature of this branch. It comes with the quot
 
 | Service | Not tested yet |
 |---|---|
-| Smartflo | Placing a call, webhook contents, call records, downloading a recording, live listen / whisper / join, hang up, transfer |
-| ElevenLabs | Any transcription, languages used on real calls, telling speakers apart, cost |
-| Claude | Any review of a real call, quality of scores and flags, do-not-call detection, cost |
+| Smartflo | Placing a call, incoming calls, six of the eight webhooks, live listen / whisper / join, hang up, transfer |
+| ElevenLabs | Any transcription, telling speakers apart, cost. Real calls use OpenAI until its key is set |
+| Claude | Real calls are reviewed, but nobody has compared the scores and flags with their own. Do-not-call detection, cost |
 
-The code follows each service's documentation. The test script uses stand-ins that we wrote, so it cannot prove that the
+The code follows each service's documentation, which was not enough for CRM-50. The test script uses stand-ins that we wrote, so it cannot prove that the
 real services behave the same. The schema change applied cleanly to the live database on 2026-12-23.
 
 ## Going live

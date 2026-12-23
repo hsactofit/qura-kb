@@ -41,7 +41,8 @@ lead-linked policy PDF upload, lead details.
 
 ## Calling (branch `feat/smartflo-calling-suite`)
 
-- **Calls** (`/dashboard/calls`): every call with filters, search inside transcripts, export (managers).
+- **Calls** (`/dashboard/calls`): every call grouped by day, with its score or the reason it has none, **Score it**,
+  Today / 7 days / 30 days, filters, search inside transcripts, export (managers).
 - **Call page** (`/dashboard/calls/[id]`): recording, transcript, AI summary, insurance details, compliance flags,
   quality score, manager review and coaching, suggested outcome, save an unknown caller as a lead.
 - **Live now** (managers): listen, whisper or join. **Performance**: team and employee numbers.
