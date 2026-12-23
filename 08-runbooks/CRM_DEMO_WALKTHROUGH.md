@@ -18,6 +18,8 @@
 
 Roles come from the logged-in user (there is no client-side role switcher). Agents see only their own leads, tasks and calls; managers and admins see the whole team and can reassign; only admins open System Settings; managers/compliance read the audit trail.
 
+The next version adds team leads, limits agents to their own customers, and lets administrators change what each role may do. It is not live yet: [Team setup](TEAM_SETUP.md).
+
 | Login (password `password123`, dev only) | Role |
 | :--- | :--- |
 | `agent@qurainsure.com` | Agent (Rohan Verma) |
@@ -38,7 +40,7 @@ Reset demo data: `npm run db:reset` in `Qura-crm-server` (deletes all CRM busine
 
 ## 4. Known Gaps
 
-- **Smartflo click-to-call** is not implemented; calls are logged as manual dials. Webhooks need `SMARTFLO_WEBHOOK_SECRET`.
+- **Smartflo calling** is built but not live ([tracker](../04-tracking/CALLING_AND_TEAM_TRACKER.md)); until then calls are logged as manual dials. Webhooks need `SMARTFLO_WEBHOOK_SECRET`.
 - **Cloudflare R2** credentials in `.env` are placeholders, so policy/claim uploads return "storage not configured" until real values are set.
 
 ## 5. Automated Check

@@ -22,7 +22,8 @@ All commands run on the server (`ssh minim1`) from `~/qura-server/repos/qura-kb/
 | Redeploy current commit | `scripts/deploy.sh crm-server --force` |
 | Retry a commit that failed | same; failed commits aren't retried automatically until a new commit lands |
 | Restart a service | `compose restart crm-server` |
-| Change secrets | edit `~/qura-server/env/crm-server.env`, then `compose up -d --no-deps --force-recreate crm-server` |
+| Set the calling and Claude keys | on your Mac: `infra/scripts/set-keys.sh` |
+| Change other secrets | edit `~/qura-server/env/crm-server.env`, then `compose up -d --no-deps --force-recreate crm-server` |
 | Pause auto-deploy | `sudo launchctl bootout system /Library/LaunchDaemons/com.qura.deploy.plist` |
 | Resume auto-deploy | `sudo launchctl bootstrap system /Library/LaunchDaemons/com.qura.deploy.plist` |
 | Manual backup | `scripts/backup.sh daily` |

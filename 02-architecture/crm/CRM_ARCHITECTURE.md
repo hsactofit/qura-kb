@@ -104,3 +104,72 @@ The Next.js panel acts as a security reverse proxy in front of the Node.js backe
    - Idempotent deduplication based on `provider_event_id` or deterministic payload hash.
 3. **CDR Reconciliation Worker**:
    - Periodic background job queries Smartflo CDR API to reconcile call durations, recording URLs, and disconnect causes.
+
+---
+
+## Record lifecycle
+
+In Progress in the combined build, not committed and not live. Decisions: [ADR-004](../../06-decisions/ADR-004-record-lifecycle.md).
+Fields and statuses: [schema](CRM_DATABASE_SCHEMA.md#record-lifecycle-fields-and-statuses). Endpoints:
+[API](CRM_API_CONTRACTS.md#record-lifecycle-rules).
+
+A lead's status and its place are separate:
+
+```
+ in use ──archive──► archived ──restore──► in use        (its owner or the people above)
+   └─────delete────► bin ──restore──► in use             (admins; only without calls, documents, deals or quotations)
+                      └──30 days──► removed for good
+```
+
+| Record | Edit | Archive | Delete | Ends as |
+|---|---|---|---|---|
+| Lead | Yes | Yes | Admins, 30-day bin | Won, Lost, Not interested, Do not call, Not a real lead, Duplicate |
+| Customer | Yes | When nothing is running, by its owner or the people above | Never | |
+| Contact | Yes | No | Admins, if not the main or only one, and unused | |
+| Policy | Yes. It can also move to the right customer | No | No | Expired (by itself), Cancelled, Lapsed |
+| Deal | Yes | No | No | Won, Lost (reason required) |
+| Claim | Yes | No | No. Its documents: admins, while open | Settled, Rejected, Withdrawn |
+| Service request | Yes | No | No | Resolved, Cancelled |
+| Complaint | Yes | No | No | Resolved, Rejected |
+
+- **Hourly job** (`services/recordCleanup.ts`): marks active policies past their expiry date as expired (audit source
+  `SYSTEM`) and empties leads that have been in the bin for more than 30 days.
+- **Reading leads:** every list, count and lookup uses `LIVE_LEAD` (`services/leadTracking.ts`), so archived and deleted leads
+  stay out.
+- **Lost sales:** reports use `LOST_LEAD_STATUSES`, not "closed".
+- **Client portal:** the CRM changes only its own schema. The [portal sync](../PORTAL_CRM_SYNC.md) then copies policy and claim
+  changes to the client.
+
+### Who sees what
+
+One place decides: `services/access.ts`. Every route asks it. Rules:
+[combined build](TEAM_ACCESS_AND_SCHEDULE.md#changes-in-the-combined-build-not-live-yet).
+
+- `accountScope`: the customers a person can open. They own it (or it is their team's), or they have open work on it.
+- `policyScope`, `claimScope`, `documentScope`: which records on that customer they see.
+- `CUSTOMER_TAKEN`: the one neutral sentence for "this is a colleague's customer". It carries no name and no id.
+- The screens do not work this out. They read `shared`, `canEdit` and `canArchive` from the answer.
+
+### Policy PDF upload
+
+```
+ choose 1-25 PDFs ─► read (3 at a time, nothing stored) ─► check the filled policy ─► save ─► it is a policy
+                       POST /documents/read                 POST /documents/match      POST /documents/save
+```
+
+- The server checks everything again when saving. The number, insurer, category and expiry date are required.
+- The same number at the same customer: the PDF is added to that policy. At another customer: refused before anything is stored.
+- "Save all ready" takes only files somebody has opened and that have nothing left to check.
+- Code: server `routes/policyUploads.ts`, `services/policyUpload.ts`, `routes/documents.ts`. Panel `components/policy-review/`.
+
+### Sheet import
+
+```
+ file ─► known column names ─► AI for the rest ─► person checks the columns ─► dry run of the rows ─► import, 50 at a time
+```
+
+- AI gets the unknown column names and masked samples (letters become `x`, digits become `9`). It never gets the values.
+- Without a key, or if AI does not answer, the person matches the rest by hand. QURA's own working sheet never needs AI.
+- A column without a field is kept on the lead as an extra detail (`details.other`).
+- A sheet with a policy number **and** a closure date is read as sold policies, otherwise as leads. The person can switch.
+- Code: server `services/sheetMapper.ts`, `services/leadImport.ts`. Panel `components/import/`.

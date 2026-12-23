@@ -122,3 +122,48 @@ integration commits — flagged in `BLOCKERS_AND_RISKS.md`.
 - Dashboard: needs-attention (renewals ≤60 days, reviews, open requests), advisor card, cover gaps → talk to advisor.
 - Support shows advisor replies by name; notifications for verification, new policies, replies, claim updates.
 - Vercel: `vercel.json` rewrites `/api/client/*` → `https://quraapi.leadrizz.com`.
+
+## My Quotes (2026-12-23, branch `feat/quotation-desk`)
+
+The client sees the insurer quotes their advisor shared and picks one. Backend: `qura-client-server` quotes module
+([CLIENT_SERVER](CLIENT_SERVER.md#quotes-module-2026-12-23-branch-featquotation-desk)). Committed and pushed on branch
+`feat/quotation-desk` (commit `7c7086f`); **not merged into `main` and not deployed**.
+
+- **Page** `src/pages/Quotes.tsx`, route `/quotes`, title "My Quotes" (`src/App.tsx`, `AppLayout.tsx`). One card per shared
+  quotation (vehicle and registration, or policy type) with each insurer's premium, IDV, NCB, add-ons (with price where known,
+  marked if the client asked for it), add-ons missing, and "Price valid till …". Badges: advisor's recommendation,
+  "Best value" (cheapest quote with every wanted add-on, else the cheapest: `bestFit()`), "Waiting for your choice", "Closed".
+  "Choose <insurer>" with an optional note for the advisor; after choosing: "Your choice · your advisor will call you".
+  Empty state: "No quotes yet. When your advisor shares insurer quotes with you, they appear here."
+- **Sidebar** `src/components/layout/AppSidebar.tsx`: "My Quotes" item with a badge = quotations still open, not yet chosen,
+  with at least one quote. Loaded on each page change.
+- **Service** `src/services/quote.service.ts` (`quoteService.list()`, `quoteService.choose(requestId, offerId, note)`, types
+  `SharedQuotation` / `InsurerQuote`, `bestFit()`); routes `API_ROUTES.QUOTES.LIST` / `CHOOSE` in `src/constants/apiRoutes.ts`.
+- **Test** `src/services/quote.service.test.ts`: 3 tests for `bestFit` (cheapest with all wanted add-ons; fallback to cheapest; no quotes).
+
+## "Saved" instead of "Under review" (2026-12-23)
+
+Policies are no longer checked before they count (the CRM saves them at once, no verify task). Wording changed:
+
+| Where | Before | Now |
+|---|---|---|
+| Trust badge for an uploaded document (`src/lib/policyView.ts` `trustBadge`) | "Under review" (blue, waiting) | **"Saved"** (green): "Saved from your policy document. Your Qura advisor has a copy too." |
+| No document yet | "Upload the policy document so your advisor can verify it." | "Upload the policy document to keep a copy here and see the full cover details." |
+| Upload modal text and toast | "…a Qura advisor verifies the details" / "Your Qura advisor will verify it shortly." | "We read it and save it for you straight away…" / "Policy saved" |
+| Dashboard, Policies page, protection meter | "being verified by Qura" | "still in progress" / "is being processed" (now only for policies with status `pending`, e.g. being issued) |
+
+"Verified by Qura" / "Added by your advisor" still show when the portal policy is `advisor_verified` (the CRM policy has `verified_at`:
+added or uploaded by staff, filed from a converted quotation, or details saved by staff in the CRM). `src/lib/protectionScore.test.ts` updated: an uploaded self-reported policy counts as covered with nothing
+waiting; a `pending` policy is flagged in progress.
+
+Checks run 2026-12-23: `tsc` and `vite build` OK; `vitest` 31 passed (L1; re-run on the committed branch). Browser check of
+My Quotes against the local portal API and CRM data (L2, 2026-12-23). Committed on `feat/quotation-desk` (`7c7086f`); not
+merged or deployed.
+
+## Uploading several policies (2026-12-23, combined build, not committed)
+
+- Up to 10 files at once (PDF, JPG, PNG or WebP, 15 MB each), 2 read at a time. Each has its own status.
+- A filled review card with "Next to check". Save one, or all that are ready. If reading is off, the client types the details.
+- Duplicates and renewals are explained. A renewal with the same policy number updates the policy.
+- Code: `src/components/policies/upload/`. `vitest`: 73 passed on the combined build (L1). Not deployed.
+- Reading with the real AI model has not been tried.

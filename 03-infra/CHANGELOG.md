@@ -4,8 +4,18 @@ Newest first. One line per change: date — server/scope — what — who.
 
 ## 2026-12-23
 
+- hs-minim1 — Colima VM memory raised from 3 GB to 5 GB (live since today; now also the default after a reboot),
+  because a second, separate compose project runs on this machine. — Claude Code for Himanshu
+- hs-minim1 crm-server — `dbe4274` (calling suite, team, access, tasks, schedule) live and healthy. Database backed up first. — Claude Code for Himanshu
+- CRM panel (Vercel) — `a2113a4` live. The first build, `f826b57`, failed after 15 seconds; its log was not read. The likely
+  cause is the build's Google Fonts download, which also failed in one of six local builds. The brand fonts are now in the
+  project. — Claude Code for Himanshu
+- crm-server keys — `infra/scripts/set-keys.sh` sets the calling and Claude keys from a laptop. Tested against a stand-in
+  server; first used on hs-minim1 the same day (Smartflo token, webhook secret, Claude key). — Claude Code for Himanshu
 - crm-server env — `SMARTFLO_CALLER_ID`, `SMARTFLO_SYNC_INTERVAL_MINUTES`, `ELEVENLABS_API_KEY`, `ANTHROPIC_API_KEY` added to the
   template for the calling suite. Not on the server yet. — Claude Code for Himanshu
+- crm-server env — `WORK_REMINDER_INTERVAL_SECONDS` added to the template (task reminders). Not on the server yet;
+  the default of 60 applies without it. — Claude Code for Himanshu
 
 ## 2026-12-22
 

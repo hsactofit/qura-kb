@@ -32,7 +32,7 @@
 | Component | Setting |
 |---|---|
 | Homebrew | `/opt/homebrew`; colima 0.10.3, docker CLI + compose 5.6.1 + buildx, cloudflared 2026.10.3 |
-| Colima VM | VZ + virtiofs, 4 CPU / 3 GB RAM / 60 GB disk (memory is a cap; idle use is far lower) |
+| Colima VM | VZ + virtiofs, 4 CPU / 5 GB RAM / 60 GB disk (memory is a cap; idle use is far lower) |
 | Containers (idle) | client-server ~66 MB, crm-server ~58 MB, postgres ~44 MB |
 | launchd (`/Library/LaunchDaemons`, run as `himanshushukla`, no login needed) | `com.qura.boot` (at boot), `com.qura.deploy` (every 60 s), `com.qura.backup` (02:30 daily) |
 | Power (`pmset`) | sleep 0, disksleep 0, autorestart 1 (boots after power loss), womp 1 |
