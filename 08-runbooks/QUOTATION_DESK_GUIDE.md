@@ -195,3 +195,11 @@ gateway account, which is not set up.
 
 **The request is overdue but we were waiting on the employee.**
 Time spent in **Waiting on employee** is not counted. The due time moves later when the employee replies.
+
+
+## Who gets a new request (from 2026-12-23, CRM `251267d`)
+
+No setup is needed for requests to reach someone. A new request, and its "Prepare quotation" task, goes to the
+first group that has an active person: the desk people chosen in Admin → Quotation desk, then anyone with the
+Back Office role, then a manager, then an admin. Within the group, the person with the fewest open requests gets it.
+Give the real back-office staff the `BACK_OFFICE` role when they join, and requests move to them automatically.
