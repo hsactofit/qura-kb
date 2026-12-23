@@ -58,7 +58,17 @@ No CORS is needed because the browser only talks to the panel's own origin.
 
    The two "call ended" webhooks matter most: they carry the result and the recording link.
 
+   The setup page in the CRM lists all eight with their full addresses and a copy button. Smartflo has no bulk import that
+   we found, so each is added by hand. The table's last column is from the morning of 2026-12-23; check it in the portal.
+
 4. Place a test call. The setup page shows the last webhook received and any that could not be read.
+
+**Reading Smartflo's results.** `call_status` says whether the customer answered. `call_connected` is 1 as soon as the
+employee's side connects, so it does not. For click-to-call, `billsec` can include the customer's phone ringing and
+`outbound_sec` is the talk alone.
+
+**What gets scored.** Answered calls of 10 seconds or more, by default (**Calls → Setup**, quality rules). Shorter ones
+have a **Score it** button.
 
 Recordings are copied from Smartflo into document storage (R2, or the `crm_storage` volume), so they use disk.
 If Smartflo serves recordings from a host outside its own domains, the call shows "not allowed"; add that host
