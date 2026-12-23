@@ -105,6 +105,7 @@ be in any of the first 20 rows, or missing.
 ### 💼 Opportunity (Deal) APIs
 - `GET /api/v1/opportunities`, `POST /api/v1/opportunities`: List and create. `?view=deleted` lists the deleted ones (admins).
 - `POST /api/v1/opportunities/delete` and `/restore` (admins): `{ ids }`, up to 500. Returns `{ updated }`. An unknown id changes nothing (404). Audited.
+- `GET /api/v1/quotations?status=deleted` (admins), `POST /api/v1/quotations/delete` and `/restore` (admins): `{ ids }`. A deleted quotation answers 404 everywhere else.
 - `GET /api/v1/portal/requests?status=deleted` (admins), `POST /api/v1/portal/requests/delete` and `/restore` (admins): `{ ids }` are the task ids. An open request is cancelled, and reopened on restore. The portal itself is not changed.
 - `PATCH /api/v1/opportunities/:id` **(RL)**: `categoryId, type, estimatedPremium, expectedCloseDate, ownerUserId`.
 - `PATCH /api/v1/opportunities/:id/stage`: `{ stage, estimatedPremium? }`. **(RL)** adds `lostReason`, required for `CLOSED_LOST`. `closedAt` is set on closing and cleared on reopening.

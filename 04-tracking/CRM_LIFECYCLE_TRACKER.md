@@ -33,7 +33,7 @@ running it. Status words are in [STATUS_RULES](../00-overview/STATUS_RULES.md).
 | Portal server (`pytest`) | 275 passed |
 | Portal panel (`vitest`) | 73 passed |
 | CRM panel | Type check and build pass. 34 pages open without errors at desktop and phone width, on test data (admin) |
-| CRM server, the four requests of 2026-12-24 (`scripts/e2e-requests.ts`, new) | 68 of 68 on 2026-12-24. The other seven server suites passed again that day |
+| CRM server, the four requests of 2026-12-24 (`scripts/e2e-requests.ts`, new) | 82 of 82 on 2026-12-24, with quotation delete. The other seven server suites passed again that day |
 | Upgrade of older databases | Three older schemas upgrade with row counts unchanged |
 
 **Not done yet:**
@@ -167,9 +167,11 @@ row below.
 | CRM-L-100 | Quotations | Every insurer was offered for every category | There was no list per category | Settings → Quotation desk → "Empanelled companies by category". Once a category has a list, only those companies can be asked. Without a list all are offered. **The lists still have to be entered** | Completed (L1), data pending |
 | CRM-L-101 | Leads | The sources were fixed in the code, without fresh lead, renewal or management reference | The list was a constant in the panel | Settings → Lead sources: add, rename, switch off. Leads show their source and can be filtered by it | Completed (L1) |
 | CRM-L-102 | Import | Rows did not always go to the agent named in the sheet | Few column names were known, only first names matched, and only when leads were shared automatically | More column names, and matching on full name, unique first name, initials or email. The check step shows who gets each row and which names match nobody | Completed (L1) |
+| CRM-L-103 | Quotations | A quotation could only be cancelled, not removed | There was no delete | Admins delete one or several and restore them from "Deleted". Hidden from the lists, dashboard, badge, reminders and the client's My Quotes. Open tasks close, and come back on restore. A policy already issued stays | Completed (L1) |
+| CRM-L-104 | Menu | The sidebar was long | Every section was always open | Each section folds. The browser remembers it. A folded section shows its waiting count and the page you are on | Completed (L1) |
 | **Still open** | | | | | |
 | CRM-L-95 | Policies | Finding a customer by vehicle number reads whole tables, so it gets slower as they grow | The number is inside the JSON details, without an index | Store the registration number in its own indexed column (from the review, not fixed) | Open |
 | CRM-L-96 | Client portal | After a client uploads a renewal, an open renewal deal stays at its first stage (`QUALIFICATION`) | The sync closes the renewal task but not the deal | To be decided. Until then, close the deal by hand | Open |
 | CRM-L-97 | Client portal | Two renewals of one policy between two syncs leave only the latest in the CRM history | The CRM keeps the term it had, not the one in between | To be decided. The portal keeps every term | Open |
 
-Never reuse a number. New issues start at CRM-L-103.
+Never reuse a number. New issues start at CRM-L-105.

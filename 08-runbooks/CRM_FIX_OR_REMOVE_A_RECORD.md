@@ -15,7 +15,7 @@ For everyone who uses the CRM. No technical knowledge needed.
 | The customer chose someone else | Set the lead's status to **Lost**, with the reason |
 | It is old and in the way | [Archive it](#archive-and-restore) |
 | It is a test entry or a mistake with nothing in it | Ask an administrator to [delete it](#delete-a-lead-administrators) |
-| An old client request is in the way | Ask an administrator to [delete it](#delete-client-requests-administrators) |
+| An old client request or quotation is in the way | Ask an administrator to [delete it](#delete-client-requests-or-quotations-administrators) |
 | A policy ended early | [Cancel the policy](#cancel-a-policy) |
 | The customer dropped a claim | [Withdraw the claim](#withdraw-a-claim) |
 | I have a list of leads in Excel | [Import the sheet](#import-a-sheet) |
@@ -32,7 +32,7 @@ Everything you change is recorded with your name, the time, and the old and new 
 | Edit, archive, restore from the archive | Yes. A customer: only if they are yours. Your manager can do it too | |
 | Merge leads | Yes, for the same person or mobile number. Others need permission to assign leads | |
 | Delete a lead, see the bin, restore from the bin | | Yes |
-| Delete or restore client requests | | Yes |
+| Delete or restore client requests and quotations | | Yes |
 | Remove a contact or a claim document | | Yes |
 | Delete a customer | Nobody. Archive instead | |
 
@@ -125,13 +125,14 @@ Two **customers** cannot be merged. Tell an administrator.
 Change the status and give the reason. Its open deals close too: as won if the lead is **Won**, otherwise as lost.
 If a lead is reopened later, its closed deal stays closed. There is no screen to reopen it since 2026-12-24.
 
-## Delete client requests (administrators)
+## Delete client requests or quotations (administrators)
 
-1. Open **Client Requests**. For old ones choose **Done**.
+1. Open **Client Requests** or **Quotations**. For old ones choose **Done** or **Closed**.
 2. Tick the ones to remove, or **Select all**. Choose **Delete** and confirm.
 3. A mistake? Open **Deleted**, tick them and choose **Restore**.
 
 Answer an open client request before deleting it. The client still sees it on the portal and is waiting.
+A deleted quotation is different: the client no longer sees it. A policy already issued from it stays.
 
 ## Lead sources and empanelled companies (administrators)
 

@@ -63,7 +63,7 @@ first design and does not have these. Why: [ADR-004](../../06-decisions/ADR-004-
 | `leads` | `merged_into_id` | The lead this one was merged into |
 | `accounts` | `archived_at`, `archived_by_id`, `archive_reason` | As for leads. Customers have no delete |
 | `opportunities` | `lost_reason`, `closed_at` | Why and when a deal closed |
-| `opportunities`, `tasks` | `deleted_at` | Deleted by an admin (2026-12-24). Hidden, never erased. On `tasks` it is used for client requests only |
+| `opportunities`, `tasks`, `quote_requests` | `deleted_at` | Deleted by an admin (2026-12-24). Hidden, never erased. On `tasks` it is used for client requests only |
 | `servicing_tickets` | `description`, `policy_id`, `owner_user_id`, `created_by_id`, `resolved_at`, `updated_at` | |
 | `grievances` | `subject`, `description`, `priority`, `policy_id`, `owner_user_id`, `created_by_id`, `resolved_at`, `updated_at` | |
 
