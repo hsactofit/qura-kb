@@ -127,7 +127,7 @@ integration commits — flagged in `BLOCKERS_AND_RISKS.md`.
 
 The client sees the insurer quotes their advisor shared and picks one. Backend: `qura-client-server` quotes module
 ([CLIENT_SERVER](CLIENT_SERVER.md#quotes-module-2026-12-23-branch-featquotation-desk)). Committed and pushed on branch
-`feat/quotation-desk` (commit `7c7086f`); **not merged into `main` and not deployed**.
+`feat/quotation-desk` (commit `7c7086f`); **merged into `main` 2026-12-23 (`c10095d`) and published on Vercel**.
 
 - **Page** `src/pages/Quotes.tsx`, route `/quotes`, title "My Quotes" (`src/App.tsx`, `AppLayout.tsx`). One card per shared
   quotation (vehicle and registration, or policy type) with each insurer's premium, IDV, NCB, add-ons (with price where known,
@@ -157,5 +157,4 @@ added or uploaded by staff, filed from a converted quotation, or details saved b
 waiting; a `pending` policy is flagged in progress.
 
 Checks run 2026-12-23: `tsc` and `vite build` OK; `vitest` 31 passed (L1; re-run on the committed branch). Browser check of
-My Quotes against the local portal API and CRM data (L2, 2026-12-23). Committed on `feat/quotation-desk` (`7c7086f`); not
-merged or deployed.
+My Quotes against the local portal API and CRM data (L2, 2026-12-23). Merged into `main` 2026-12-23 (`c10095d`).
