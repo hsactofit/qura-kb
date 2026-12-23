@@ -111,7 +111,7 @@ accounts, documents/upload, leads/[id], policies, portal, `PolicyDetailModal.tsx
 - **Upload policies** (`/dashboard/documents/upload`, `components/policy-review/`): up to 25 PDFs, 3 read at a time. A filled policy
   card with summary, edit in place and "Next to check". Save one, or all that are ready. "Recent uploads" (30 days) reopens
   one. The `/dashboard/verify` page is deleted; `next.config.ts` sends old bookmarks here.
-- **Delete and restore** (`components/BulkBar.tsx`, admins): opportunities and client requests.
+- **Delete and restore** (`components/BulkBar.tsx`, admins): client requests. The opportunities screen that also used it was removed on 2026-12-24.
 - **Lead sources**: `lib/leadSources.ts` loads them from settings, `components/leads/SourceSelect.tsx` is the picker,
   `components/admin/LeadSourcesTab.tsx` edits them. `/dashboard/admin?tab=LEAD_SOURCES` opens that tab.
 - **Empanelled companies**: `insurersFor` in `lib/quotations.ts` limits every insurer picker to the category's list.
