@@ -61,7 +61,9 @@ No CORS is needed because the browser only talks to the panel's own origin.
    The setup page in the CRM lists all eight with their full addresses and a copy button. Smartflo has no bulk import that
    we found, so each is added by hand. The table's last column is from the morning of 2026-12-23; check it in the portal.
 
-4. Place a test call. The setup page shows the last webhook received and any that could not be read.
+4. Place a test call: **Calls → Setup → Test call** rings a number and plays a voicemail greeting, so no employee's phone
+   rings. It needs `SMARTFLO_TEST_CALL_KEY`: in Smartflo, API Connect → Click to Call Support API, a key whose destination
+   is a voicemail ("CRM test", made 2026-12-23). The setup page shows the last webhook received and any that could not be read.
 
 **Reading Smartflo's results.** `call_status` says whether the customer answered. `call_connected` is 1 as soon as the
 employee's side connects, so it does not. For click-to-call, `billsec` can include the customer's phone ringing and
