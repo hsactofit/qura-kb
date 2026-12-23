@@ -123,7 +123,7 @@ Two **customers** cannot be merged. Tell an administrator.
 ## Close a lead
 
 Change the status and give the reason. Its open deals close too: as won if the lead is **Won**, otherwise as lost.
-If a lead is reopened later, reopen the deal yourself in **Opportunities & Quotes**.
+If a lead is reopened later, its closed deal stays closed. There is no screen to reopen it since 2026-12-24.
 
 ## Delete client requests (administrators)
 
