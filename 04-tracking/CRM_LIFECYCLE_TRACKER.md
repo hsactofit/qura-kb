@@ -19,7 +19,17 @@ running it. Status words are in [STATUS_RULES](../00-overview/STATUS_RULES.md).
 | `Qura-crrm-panel` | `8a8bfc3` | Vercel |
 | `Qura-client-panel` | `e394067` | Vercel |
 
-**2026-12-24:** CRM-L-99 to CRM-L-102 are live: server `bb901e9` on hs-minim1, panel `ea2d029` on Vercel. Not on the pseb server yet.
+**2026-12-24:** CRM-L-99 to CRM-L-104 are live: CRM server `8ea8d9c` and portal server `87dc5c1` on hs-minim1, CRM panel `071af6c`
+on Vercel. They are not on the pseb server.
+
+**To do next (as of 2026-12-24):**
+
+| What | Who | Note |
+|---|---|---|
+| Enter the empanelled companies for each category | Atharva has the list; an administrator enters it | Settings → Quotation desk. Until then every category offers all companies. A company that is not among the 28 known insurers must first be added in the code |
+| Put the latest `main` of both servers on the pseb server | DevOps team | hs-minim1 stays the live setup until then |
+| Try the new features on the live site | The team | So far tested on made-up data only. Most useful: import a real Excel with agent names |
+| Decide whether old opportunities should be cleared | Owner | They are still saved, but no screen shows them since the Opportunities & Quotes screen was removed. `POST /opportunities/delete` still works |
 
 | Check (automatic, on the released version, 2026-12-23) | Result |
 |---|---|
