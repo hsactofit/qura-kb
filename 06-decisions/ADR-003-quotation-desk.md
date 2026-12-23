@@ -1,7 +1,7 @@
 # ADR-003 — Quotation desk inside the CRM
 
 Status: **Proposed** (2026-12-23) · Built, committed and pushed on branch `feat/quotation-desk` in the CRM and
-portal repos; merged into `main` on 2026-12-23 (CRM server `d199814`, CRM panel `87afaca`, portal server `6a1979f`, portal panel `c10095d`) and deployed to UAT; production (`prod-live`) not deployed yet; not signed off. Builds on [ADR-002](ADR-002-one-database-shared-by-portal-and-crm.md).
+portal repos; merged into `main` on 2026-12-23 (CRM server `d199814`, CRM panel `87afaca`, portal server `6a1979f`, portal panel `c10095d`) and deployed to UAT; in production since 2026-12-23 (`prod-live`: portal server `6a1979f`, CRM server `ac22744`); not signed off. Builds on [ADR-002](ADR-002-one-database-shared-by-portal-and-crm.md).
 Module doc: [02-architecture/crm/QUOTATION_DESK.md](../02-architecture/crm/QUOTATION_DESK.md).
 
 ## Context

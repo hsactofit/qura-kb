@@ -69,7 +69,7 @@ See also: [QUOTATION_DESK](../02-architecture/crm/QUOTATION_DESK.md) (full desig
 
 Status: built and checked locally (`next build` OK; browser checks of the form, detail page and comparison
 sheet by a Claude Code session). Committed and pushed on branch `feat/quotation-desk` (commit `9c41efb`);
-**Merged into `main` 2026-12-23 and deployed to UAT; production (`prod-live`) not deployed yet.** The request-detail Cancel button shows only to the raiser and to
+**Merged into `main` 2026-12-23 and deployed to UAT; in production since 2026-12-23 (`prod-live`: portal server `6a1979f`, CRM server `ac22744`).** The request-detail Cancel button shows only to the raiser and to
 SUPER_ADMIN, ADMIN and MANAGER, matching the server. No automated tests in this repo. Tracking:
 [CRM_TASK_TRACKER](../04-tracking/CRM_TASK_TRACKER.md) CRM-100 to CRM-119.
 

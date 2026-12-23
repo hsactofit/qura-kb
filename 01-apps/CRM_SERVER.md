@@ -70,7 +70,7 @@ See also: [QUOTATION_DESK](../02-architecture/crm/QUOTATION_DESK.md) (full desig
 
 Status: built and checked locally (`tsc` OK, API smoke test 54/54 on a fresh throwaway Postgres with the production
 role layout, portal → CRM run 18/18; re-run 2026-12-23 on the committed code). Committed and pushed on branch
-`feat/quotation-desk` (commit `77a5749`); **Merged into `main` 2026-12-23 and deployed to UAT; production (`prod-live`) not deployed yet.** Tracking: [CRM_TASK_TRACKER](../04-tracking/CRM_TASK_TRACKER.md)
+`feat/quotation-desk` (commit `77a5749`); **Merged into `main` 2026-12-23 and deployed to UAT; in production since 2026-12-23 (`prod-live`: portal server `6a1979f`, CRM server `ac22744`).** Tracking: [CRM_TASK_TRACKER](../04-tracking/CRM_TASK_TRACKER.md)
 CRM-100 to CRM-119, X-4.
 
 **New files**

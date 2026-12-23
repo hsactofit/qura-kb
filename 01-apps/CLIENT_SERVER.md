@@ -137,7 +137,7 @@ is not reproduced here.)
 ## Quotes module (2026-12-23, branch `feat/quotation-desk`)
 
 Committed and pushed on branch `feat/quotation-desk` (commit `62bf037`, branched from the latest `main`, which
-includes phone/social sign-in and delete-account). **Merged into `main` 2026-12-23 (`6a1979f`) and deployed to UAT; production (`prod-live`) not deployed yet.**
+includes phone/social sign-in and delete-account). **Merged into `main` 2026-12-23 (`6a1979f`) and deployed to UAT; in production since 2026-12-23 (`prod-live`: portal server `6a1979f`, CRM server `ac22744`).**
 
 Lets the client see the insurer quotes their advisor shared from the CRM quotation desk and pick one.
 Flow and sync details: [PORTAL_CRM_SYNC → Quotes shared with the client](../02-architecture/PORTAL_CRM_SYNC.md#quotes-shared-with-the-client-2026-12-23).
