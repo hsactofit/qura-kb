@@ -64,13 +64,13 @@ deployed): [how it works](../02-architecture/crm/TEAM_ACCESS_AND_SCHEDULE.md),
   documentation and still need a real call to confirm. R2 uploads need real credentials.
 - `Qura-crm-kb/05` task tracker is stale: tasks are unchecked though the code exists.
 
-## Insurance Quotation Desk (2026-12-23, branch `feat/quotation-desk`, not merged)
+## Insurance Quotation Desk (2026-12-23, merged into `main`, live on UAT)
 
 See also: [QUOTATION_DESK](../02-architecture/crm/QUOTATION_DESK.md) (full design), [QUOTATION_DESK_GUIDE](../08-runbooks/QUOTATION_DESK_GUIDE.md) (how to use it), [ADR-003](../06-decisions/ADR-003-quotation-desk.md) (why).
 
 Status: built and checked locally (`tsc` OK, API smoke test 54/54 on a fresh throwaway Postgres with the production
 role layout, portal → CRM run 18/18; re-run 2026-12-23 on the committed code). Committed and pushed on branch
-`feat/quotation-desk` (commit `77a5749`); **not merged into `main` and not deployed.** Tracking: [CRM_TASK_TRACKER](../04-tracking/CRM_TASK_TRACKER.md)
+`feat/quotation-desk` (commit `77a5749`); **Merged into `main` 2026-12-23 and deployed to UAT; production (`prod-live`) not deployed yet.** Tracking: [CRM_TASK_TRACKER](../04-tracking/CRM_TASK_TRACKER.md)
 CRM-100 to CRM-119, X-4.
 
 **New files**

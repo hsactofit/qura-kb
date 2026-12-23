@@ -125,8 +125,8 @@ Response:
 ## Quotation desk API (`/api/v1/quotations`, 2026-12-23)
 
 Source: `Qura-crm-server/src/routes/quotations.ts` (mounted in `src/index.ts`), helpers in `src/services/quoteDesk.ts`,
-`src/services/quoteExtractor.ts`. Committed and pushed on branch `feat/quotation-desk` (commit `77a5749`), **not merged or
-deployed**. API smoke test 54/54 against a fresh throwaway Postgres with the production role layout (re-run 2026-12-23 on the
+`src/services/quoteExtractor.ts`. Committed and pushed on branch `feat/quotation-desk` (commit `77a5749`), **merged into `main`
+2026-12-23 (`d199814`) and deployed to UAT; production not yet**. API smoke test 54/54 against a fresh throwaway Postgres with the production role layout (re-run 2026-12-23 on the
 committed code). Tables: [CRM_DATABASE_SCHEMA → Quotation desk tables](CRM_DATABASE_SCHEMA.md#quotation-desk-tables-2026-12-23).
 
 Errors use the envelope actually produced by `src/lib/http.ts`: `{ "success": false, "error": { "code", "message", "details" } }`

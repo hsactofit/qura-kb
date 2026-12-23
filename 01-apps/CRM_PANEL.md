@@ -64,13 +64,13 @@ lead-linked policy PDF upload, lead details.
 - Status per screen: [tracker](../04-tracking/CALLING_AND_TEAM_TRACKER.md).
 - Rules behind the screens: [Team, access, tasks and schedule](../02-architecture/crm/TEAM_ACCESS_AND_SCHEDULE.md).
 
-## Insurance Quotation Desk (2026-12-23, branch `feat/quotation-desk`, not merged)
+## Insurance Quotation Desk (2026-12-23, merged into `main`, live on UAT)
 
 See also: [QUOTATION_DESK](../02-architecture/crm/QUOTATION_DESK.md) (full design), [QUOTATION_DESK_GUIDE](../08-runbooks/QUOTATION_DESK_GUIDE.md) (how to use it), [ADR-003](../06-decisions/ADR-003-quotation-desk.md) (why).
 
 Status: built and checked locally (`next build` OK; browser checks of the form, detail page and comparison
 sheet by a Claude Code session). Committed and pushed on branch `feat/quotation-desk` (commit `9c41efb`);
-**not merged into `main` and not deployed.** The request-detail Cancel button shows only to the raiser and to
+**Merged into `main` 2026-12-23 and deployed to UAT; production (`prod-live`) not deployed yet.** The request-detail Cancel button shows only to the raiser and to
 SUPER_ADMIN, ADMIN and MANAGER, matching the server. No automated tests in this repo. Tracking:
 [CRM_TASK_TRACKER](../04-tracking/CRM_TASK_TRACKER.md) CRM-100 to CRM-119.
 

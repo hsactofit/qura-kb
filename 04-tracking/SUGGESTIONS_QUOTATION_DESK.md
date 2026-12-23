@@ -17,8 +17,8 @@ Last verified: 2026-12-23 (seeded from the Insurance Quotation Desk work and web
 
 ### Done (came out of the Quotation Desk work, 2026-12-23)
 
-All of these are built, committed and pushed on branch `feat/quotation-desk` in all four repos (not merged or
-deployed). Verification reached: smoke tests and browser checks (see SUG-014). "Done" here means built;
+All of these are built, committed and pushed on branch `feat/quotation-desk` in all four repos, then merged into `main` on
+2026-12-23 and deployed to UAT (production not yet). Verification reached: smoke tests and browser checks (see SUG-014). "Done" here means built;
 the [CRM task tracker](CRM_TASK_TRACKER.md) keeps them `In Progress` until they are merged and deployed
 (release step: [X-6](ISSUE_REGISTER.md)).
 
@@ -83,7 +83,7 @@ the [CRM task tracker](CRM_TASK_TRACKER.md) keeps them `In Progress` until they 
   with the production role layout), portal → CRM end-to-end 18/18, browser checks of form, detail, comparison sheet
   and portal My Quotes; type checks and builds pass (client panel vitest 31 passed, qura-client-server pytest 253
   passed plus 9 new quotes API tests). Committed and pushed on `feat/quotation-desk` (`77a5749`, `9c41efb`,
-  `62bf037`, `7c7086f`); not merged or deployed. **Status:** done · **Tracker:** CRM-100 to CRM-104, CRM-107, CRM-117, CRM-119 (release: X-6)
+  `62bf037`, `7c7086f`); merged into `main` and deployed to UAT 2026-12-23, production not yet. **Status:** done · **Tracker:** CRM-100 to CRM-104, CRM-107, CRM-117, CRM-119 (release: X-6)
 
 #### SUG-015 No "verify policy" step
 - Policies uploaded by staff or by clients are saved at once; the old `/dashboard/verify` page redirects to upload.

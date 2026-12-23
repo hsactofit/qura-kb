@@ -93,7 +93,7 @@ live PostgreSQL.
    (files in `alembic/versions/`; not described here).
 7. `20261125_0007_0007_phone_verified_at` (phone sign-in; on `main`; not described here).
 8. `20261223_0008_0008_quote_choices` — creates `quote_choices` (2026-12-23, branch `feat/quotation-desk`, commit
-   `62bf037`, not merged; see [Quotes module](#quotes-module-2026-12-23-branch-featquotation-desk)).
+   `62bf037`, merged into `main` as `6a1979f` and applied on UAT 2026-12-23; see [Quotes module](#quotes-module-2026-12-23-branch-featquotation-desk)).
 
 ## Known limitations / deferred (from README + code)
 
@@ -137,7 +137,7 @@ is not reproduced here.)
 ## Quotes module (2026-12-23, branch `feat/quotation-desk`)
 
 Committed and pushed on branch `feat/quotation-desk` (commit `62bf037`, branched from the latest `main`, which
-includes phone/social sign-in and delete-account). **Not merged into `main` and not deployed.**
+includes phone/social sign-in and delete-account). **Merged into `main` 2026-12-23 (`6a1979f`) and deployed to UAT; production (`prod-live`) not deployed yet.**
 
 Lets the client see the insurer quotes their advisor shared from the CRM quotation desk and pick one.
 Flow and sync details: [PORTAL_CRM_SYNC → Quotes shared with the client](../02-architecture/PORTAL_CRM_SYNC.md#quotes-shared-with-the-client-2026-12-23).
