@@ -249,7 +249,7 @@ CREATE INDEX idx_audit_entity ON audit_events(entity_type, entity_id);
 
 ## Quotation desk tables (2026-12-23)
 
-Source: `Qura-crm-server/prisma/schema.prisma`, branch `feat/quotation-desk` (commit `77a5749`, pushed, **not merged**)
+Source: `Qura-crm-server/prisma/schema.prisma`, branch `feat/quotation-desk` (commit `77a5749`; **merged into `main` 2026-12-23** as `d199814`)
 (verification level L2 for the feature as a whole: API smoke test 54/54 on a fresh throwaway Postgres with the production role
 layout and browser checks, re-run 2026-12-23; not deployed). Tracking: `CRM-` quotation desk. Business flow: an employee raises a quotation request, the back office collects
 insurer quotes and sends a comparison, the employee records what the customer said until it is converted or lost.
