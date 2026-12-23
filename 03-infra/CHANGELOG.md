@@ -4,6 +4,13 @@ Newest first. One line per change: date — server/scope — what — who.
 
 ## 2026-12-23
 
+- pseb `algoclient2` prod crm-server — `prod-live` → `251267d`: quotation desk assignment fallback (desk people → Back Office →
+  manager → admin), plus record lifecycle and the test call. Deploy run 51287222592: health OK, live tag set. Owner's go-ahead. — Claude Code for Himanshu
+- pseb `algoclient2` prod — `prod-live` fast-forwarded to `main`: client-server `6a1979f` (My Quotes, migration `0008_quote_choices`),
+  crm-server `ac22744` (calling suite, team access, schedule, quotation desk). Both: health OK, live tag set. Owner chose "all of main". — Claude Code for Himanshu
+- pseb `algoclient2` UAT — `main` auto-deployed: client-server `6a1979f`, crm-server `d199814`, then `251267d`. All OK. — Claude Code for Himanshu
+- CRM panel and client panel (Vercel) — `87afaca` and `c10095d` live from `main` (quotation desk screens, My Quotes). — Claude Code for Himanshu
+
 - hs-minim1 — client-server `f039f7a` and crm-server `6c3823b` (record lifecycle, privacy between employees, import, bulk policy
   upload) live and healthy. Database backed up first. CRM panel `8a8bfc3` and client panel `e394067` live on Vercel. — Claude Code for Himanshu
 - hs-minim1 — Colima VM memory raised from 3 GB to 5 GB (live since today; now also the default after a reboot),

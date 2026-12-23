@@ -112,5 +112,11 @@ the recent-uploads list (`GET /documents/pending`) showed managers nothing, beca
 | `Qura-client-panel` `tsc` + `vite build`; `vitest` | OK; **31 passed** | On the committed branch. Includes `src/services/quote.service.test.ts` (3 tests) |
 | `qura-client-server` `ruff`; `pytest` | OK; **253 passed** + **9 new passed** | 253 on the merged code (with latest `main`) before the new tests; then the 9 new tests in `tests/test_quotes_api.py` passed. Fake DB layer (see STATUS_RULES); migration / metadata tests updated for `0008` |
 
-**Not verified yet**: anything on hs-minim1 or production, `npm run db:push` and `alembic upgrade head` on
-the real database, real insurer quote PDFs with and without an OpenAI key, and acceptance by the owner (`L3`).
+**Update, end of 2026-12-23**: deployed to UAT and production (pseb `algoclient2`): the deploy runs applied
+`alembic upgrade head` and `prisma db push`, passed the health check and set the live tag. Production: client server
+`6a1979f`, CRM server `ac22744`, then `251267d` (assignment fallback: desk people → Back Office → manager → admin).
+After the merge: team suite 182/182, telephony 63/63, smoke 54/54, portal pick 17/18 (the miss is the script's own
+total-commission figure). The check scripts are now saved in `tests/quotation-desk/`. Full story: [QUOTATION_DESK_BUILD_RECORD](QUOTATION_DESK_BUILD_RECORD.md).
+
+**Not verified yet**: real insurer quote PDFs with and without an OpenAI key, use by a real back-office person,
+and acceptance by the owner (`L3`).
